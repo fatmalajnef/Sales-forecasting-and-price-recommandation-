@@ -1,0 +1,55 @@
+# Ignore model files
+*.h5
+*.joblib
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Ignore virtual environment directories
+venv/
+.venv/
+env/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
+
+# Ignore specific notebook and model files
+Untitled.ipynb  
+les modèles/les modèles/random_forest_model.joblib
+les modèles/les modèles/random_forest_model_total.joblib
+label_encoder_CodeMag.joblib
+label_encoder_Couleur.joblib
+label_encoder_Pays.joblib
+label_encoder_SousFamille.joblib
+label_encoder_Ville.joblib
+les modèles\les modèles
+Sales-forecasting-and-price-recommandation-/
+Sales-forecasting-and-recommandation-price-/
+# Ignore model files
+*.h5
+*.joblib
+
+# Ignore specific directories and files
+les modèles/les modèles/
+# Ignore Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Ignore virtual environment directories
+venv/
+.venv/
+env/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db

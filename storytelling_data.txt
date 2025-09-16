@@ -1,0 +1,3914 @@
+EDA de la table: histovente
+
+➡ Dimensions: 3605099 lignes, 62 colonnes
+
+➡ Aperçu des premières lignes:
+    IDHistoVente CodeMag   Reception Famille        Barcode      Designation  \
+0      10199160    AF01  2024-06-20    ROBE  3606848260094       VANILLE R1   
+1      10199161    AF01  2024-06-20    ROBE  3606848260254       VANILLE R1   
+2      10199162    AF01  2024-06-20  BEAUTE  3454606077695  CRAZY DROP PARF   
+3      10199163    AF01  2024-06-20  BEAUTE  3454606077664  MAGNETIC KISS P   
+4      10199164    AF01  2024-06-20  BEAUTE  3454606077671  MAGIC FIZZ PARF   
+
+        Couleur LibTaille  PrixAchat  PrixVente  ...  DiscountPercentage  \
+0  0772 (ROUGE)        46        0.0      59.99  ...                   0   
+1          0625        46        0.0      59.99  ...                   0   
+2          AATH        TU        0.0      39.90  ...                   0   
+3          AATH        TU        0.0      39.90  ...                   0   
+4          AATH        TU        0.0      39.90  ...                   0   
+
+   DiscountAmount  TotalHT      ArCode           Article VATAmount  \
+0               0    49.99    AENR272A  VANILLE R1 ROUGE        10   
+1               0    49.99    AENR272A   VANILLE R1 NOIR        10   
+2               0    16.67  DNX077695P   CRAZY DROP PARF         3   
+3               0    16.67  DNX077664P   MAGNETIC KISS P         3   
+4               0    16.67  DNX077671P   MAGIC FIZZ PARF         3   
+
+   StoreCategory idArSaison  Defect_trt  LigneTicket  
+0        AFFILIE        1.0           0         None  
+1        AFFILIE        1.0           0         None  
+2        AFFILIE        2.0           0         None  
+3        AFFILIE        2.0           0         None  
+4        AFFILIE        2.0           0         None  
+
+[5 rows x 62 columns] 
+
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 3605099 entries, 0 to 3605098
+Data columns (total 62 columns):
+ #   Column               Dtype  
+---  ------               -----  
+ 0   IDHistoVente         int64  
+ 1   CodeMag              object 
+ 2   Reception            object 
+ 3   Famille              object 
+ 4   Barcode              object 
+ 5   Designation          object 
+ 6   Couleur              object 
+ 7   LibTaille            object 
+ 8   PrixAchat            float64
+ 9   PrixVente            float64
+ 10  Prix                 float64
+ 11  Quantite             int64  
+ 12  Remise               float64
+ 13  Total                float64
+ 14  Saison               object 
+ 15  Motif                object 
+ 16  TVA                  float64
+ 17  DeviseML             object 
+ 18  TauxDeviseML         float64
+ 19  PrixAchatML          float64
+ 20  PrixVenteML          float64
+ 21  PrixML               float64
+ 22  TotalML              float64
+ 23  CodeArticle          object 
+ 24  CodeBarre            object 
+ 25  TypeVente            object 
+ 26  IDTicket             int64  
+ 27  Observation          object 
+ 28  Date                 object 
+ 29  isSynchronised       int64  
+ 30  IDFactureDiva        int64  
+ 31  isFacture            int64  
+ 32  ligne                object 
+ 33  IDArticle            float64
+ 34  IDArCouleur          float64
+ 35  IDTaille             float64
+ 36  IDArFamille          float64
+ 37  IDMagasin            int64  
+ 38  IDVille              float64
+ 39  IDRegion             float64
+ 40  IDSecteur            float64
+ 41  Pays                 object 
+ 42  Secteur              object 
+ 43  Region               object 
+ 44  Ville                object 
+ 45  ArCouleur            object 
+ 46  ArFamille            object 
+ 47  ArTaille             object 
+ 48  IDPays               float64
+ 49  IDLigneTicketClient  int64  
+ 50  CodeSaison           object 
+ 51  ArSaison             object 
+ 52  DiscountPercentage   int64  
+ 53  DiscountAmount       int64  
+ 54  TotalHT              float64
+ 55  ArCode               object 
+ 56  Article              object 
+ 57  VATAmount            int64  
+ 58  StoreCategory        object 
+ 59  idArSaison           float64
+ 60  Defect_trt           int64  
+ 61  LigneTicket          object 
+dtypes: float64(21), int64(12), object(29)
+memory usage: 1.7+ GB
+➡ Types de données:
+ None 
+
+➡ Valeurs manquantes:
+ Barcode           8567
+Couleur           8487
+Saison            3555
+Motif            44676
+CodeBarre         8739
+Observation    3006897
+Date            598202
+IDArticle        89397
+IDArCouleur      90868
+IDTaille         89397
+IDArFamille      90868
+IDVille           3856
+IDRegion          3856
+IDSecteur         3856
+IDPays            3856
+idArSaison       90868
+LigneTicket    1684863
+dtype: int64 
+
+➡ Colonnes avec peu de valeurs uniques <=10:
+  - TVA: [20.  0. 22. 21.]
+  - DeviseML: ['EUR' '']
+  - TauxDeviseML: [1. 0.]
+  - isSynchronised: [1 0]
+  - isFacture: [1 0]
+  - IDRegion: [ 1. -1.  3.  4.  5.  6.  0.  7. nan]
+  - IDSecteur: [ 0.  1. nan]
+  - Pays: ['FRANCE' 'VIRTUEL' 'ITALIE' 'ESPAGNE' 'PORTUGAL' 'BELGIQUE' 'Other' '']
+  - Secteur: ['ND' 'NAF SUD' '']
+  - Region: ['R05' 'ND' 'R02' 'R04' 'R06' 'R01' 'R03' '']
+  - IDPays: [201. 210. 204. 203. 205. 202.  nan   0.]
+  - IDLigneTicketClient: [0]
+  - StoreCategory: ['AFFILIE' 'ESHOP' 'Not Found' 'SUCCURSALE' 'SOLDERIE' 'CORNER' '0']
+  - Defect_trt: [0]
+  - LigneTicket: [None '']
+
+=== Colonnes numériques ===
+['IDHistoVente', 'PrixAchat', 'PrixVente', 'Prix', 'Quantite', 'Remise', 'Total', 'TVA', 'TauxDeviseML', 'PrixAchatML', 'PrixVenteML', 'PrixML', 'TotalML', 'IDTicket', 'isSynchronised', 'IDFactureDiva', 'isFacture', 'IDArticle', 'IDArCouleur', 'IDTaille', 'IDArFamille', 'IDMagasin', 'IDVille', 'IDRegion', 'IDSecteur', 'IDPays', 'IDLigneTicketClient', 'DiscountPercentage', 'DiscountAmount', 'TotalHT', 'VATAmount', 'idArSaison', 'Defect_trt']
+
+=== Colonnes catégorielles ===
+['CodeMag', 'Reception', 'Famille', 'Barcode', 'Designation', 'Couleur', 'LibTaille', 'Saison', 'Motif', 'DeviseML', 'CodeArticle', 'CodeBarre', 'TypeVente', 'Observation', 'Date', 'ligne', 'Pays', 'Secteur', 'Region', 'Ville', 'ArCouleur', 'ArFamille', 'ArTaille', 'CodeSaison', 'ArSaison', 'ArCode', 'Article', 'StoreCategory', 'LigneTicket']
+
+➡ Statistiques descriptives:
+        IDHistoVente     PrixAchat     PrixVente          Prix      Quantite  \
+count  3.605099e+06  3.605099e+06  3.605099e+06  3.605099e+06  3.605099e+06   
+mean   2.235269e+07  3.067475e+00  4.640509e+01  4.196052e+01  7.798748e-01   
+std    6.037088e+06  1.271154e+01  3.221638e+01  5.268448e+03  2.343878e+00   
+min    1.019916e+07  0.000000e+00 -8.330000e+01 -8.330000e+01 -6.000000e+02   
+25%    2.101641e+07  0.000000e+00  2.999000e+01  1.700000e+01  1.000000e+00   
+50%    2.547007e+07  0.000000e+00  4.490000e+01  3.500000e+01  1.000000e+00   
+75%    2.637138e+07  0.000000e+00  5.900000e+01  4.999000e+01  1.000000e+00   
+max    2.727271e+07  2.499900e+02  2.899000e+02  7.073277e+06  7.010000e+02   
+
+             Remise         Total           TVA  TauxDeviseML   PrixAchatML  \
+count  3.605099e+06  3.605099e+06  3.605099e+06  3.605099e+06  3.605099e+06   
+mean   2.105912e+01  2.348917e+01  2.007572e+01  8.159418e-01  2.902164e+00   
+std    2.707182e+01  5.268854e+03  1.674756e+00  3.875317e-01  1.264848e+01   
+min   -5.800000e+03 -7.073277e+06  0.000000e+00  0.000000e+00  0.000000e+00   
+25%    0.000000e+00  6.000000e+00  2.000000e+01  1.000000e+00  0.000000e+00   
+50%    0.000000e+00  1.999000e+01  2.000000e+01  1.000000e+00  0.000000e+00   
+75%    4.999410e+01  3.143000e+01  2.000000e+01  1.000000e+00  0.000000e+00   
+max    2.333300e+02  7.073277e+06  2.200000e+01  1.000000e+00  2.499900e+02   
+
+       ...      IDRegion     IDSecteur        IDPays  IDLigneTicketClient  \
+count  ...  3.601243e+06  3.601243e+06  3.601243e+06            3605099.0   
+mean   ...  2.779171e+00  3.971684e-03  1.813571e+02                  0.0   
+std    ...  2.914251e+00  6.289603e-02  6.137025e+01                  0.0   
+min    ... -1.000000e+00  0.000000e+00  0.000000e+00                  0.0   
+25%    ...  0.000000e+00  0.000000e+00  2.010000e+02                  0.0   
+50%    ...  3.000000e+00  0.000000e+00  2.010000e+02                  0.0   
+75%    ...  5.000000e+00  0.000000e+00  2.010000e+02                  0.0   
+max    ...  7.000000e+00  1.000000e+00  2.100000e+02                  0.0   
+
+       DiscountPercentage  DiscountAmount       TotalHT     VATAmount  \
+count        3.605099e+06    3.605099e+06  3.605099e+06  3.605099e+06   
+mean         1.858643e+01    9.727340e+00  1.813094e+01  3.651968e+00   
+std          2.646051e+01    1.757384e+01  4.390705e+03  8.781417e+02   
+min         -5.800000e+03   -9.600000e+01 -5.894398e+06 -1.178880e+06   
+25%          0.000000e+00    0.000000e+00  1.200000e-01  0.000000e+00   
+50%          0.000000e+00    0.000000e+00  1.500000e+01  3.000000e+00   
+75%          4.000000e+01    1.800000e+01  2.496000e+01  5.000000e+00   
+max          2.330000e+02    4.580000e+02  5.894398e+06  1.178880e+06   
+
+         idArSaison  Defect_trt  
+count  3.514231e+06   3605099.0  
+mean   3.366925e+00         0.0  
+std    4.479425e+00         0.0  
+min    0.000000e+00         0.0  
+25%    1.000000e+00         0.0  
+50%    4.000000e+00         0.0  
+75%    4.000000e+00         0.0  
+max    3.400000e+01         0.0  
+
+[8 rows x 33 columns] 
+
+Analyse des résultats: 
+
+Observation et LigneTicket sont presque vides 
+
+ La matrice de corrélation montre que: 
+
+ PrixAchat et PrixAchatML sont bien corélées 
+
+ PrixVente et PrixVenteML sont bien corélées
+
+ Prix et PrixML sont bien corélées 
+
+ Totale et TotaleML sont bien corélées 
+
+ Defect_trt et IDLigneTicketClient sont bien corélées 
+
+ DiscountPercentage et DiscountAmount sont bien corélées 
+
+ TotalHT et VATAMOUNT sontbien corélées 
+
+Totale et TotalHT sont bien corélées
+
+ isSynchronised et isFacture sont bien corélées 
+
+Pourcentage de correspondance entre Reception et Date : 7.041776106564619%
+Reception         0
+Date         598202
+dtype: int64
+Valeurs uniques dans 'IDArticle' :
+[17370. 17372.   909. ... 22601. 24235. 23326.]
+
+Valeurs uniques dans 'Article' :
+['VANILLE R1 ROUGE' 'VANILLE R1 NOIR' 'CRAZY DROP PARF' ... 'DAISY T2'
+ 'FLOCON R1 ' 'KEZIA P1 NOIR ']
+Valeurs uniques dans 'IDArCouleur' :
+[   0.  233.  105. ...  194. 1751.  299.]
+
+Valeurs uniques dans 'ArCouleur' :
+['Not Found' 'PARFUMS' 'SAUGE' ... 'ECRU/BEIGE' 'BEIGE/NOIR' 'BUVARD']
+
+Valeurs uniques dans 'Couleur' :
+['0772 (ROUGE)' '0625' 'AATH' ... '7485' '7484' '7483']
+Lignes avec les deux colonnes non nulles : 3596360
+Nombre de lignes où CodeBarre == Barcode : 3544195 (98.55%)
+
+Exemples de divergences entre  CodeBarre et Barcode :
+              CodeBarre        Barcode
+952468  3606847855673.0  3606847855673
+952469  3606847859176.0  3606847859176
+952470  3606848088612.0  3606848088612
+952471  3606848105623.0  3606848105623
+952472  3606848242458.0  3606848242458
+Analyse de la colonne : CodeMag
+
+Valeurs uniques dans 'CodeMag' : 305
+Valeurs manquantes dans 'CodeMag' : 0
+Nombre de lignes avec des chaînes vides ou uniquement des espaces dans 'CodeMag' : 0
+
+---
+
+Analyse de la colonne : Famille
+
+Valeurs uniques dans 'Famille' : 56
+Valeurs manquantes dans 'Famille' : 0
+Nombre de lignes avec des chaînes vides ou uniquement des espaces dans 'Famille' : 20005
+
+Exemples de lignes avec des valeurs vides ou seulement des espaces :
+       IDHistoVente  CodeMag  Reception Famille        Barcode Designation  \
+1620       10200780     F103 2024-06-20          3606846323241  MALABARA 2   
+4297       10203457     F93L 2024-06-20          3606846323227  MALABARA 2   
+18872      10242342  D_BONDY 2024-06-20          3606848326615     NOUR R1   
+18873      10242343  D_BONDY 2024-06-20          3606848326622     NOUR R1   
+18961      10242431  D_BONDY 2024-06-20          3606848326615     NOUR R1   
+
+                 Couleur LibTaille  PrixAchat  PrixVente  ...  Saison  \
+1620   BLEU MARINE CHINE        XS      39.99      39.99  ...           
+4297   BLEU MARINE CHINE         S      39.99      39.99  ...           
+18872               I005         M       0.00       0.00  ...    NH24   
+18873               I005         L       0.00       0.00  ...    NH24   
+18961               I005         M       0.00       0.00  ...    NH24   
+
+            Motif   TVA  CodeArticle  TypeVente     Pays  Secteur Region  \
+1620   ALIGNEMENT  20.0        HENG5      VENTE   FRANCE       ND    R01   
+4297    OP CCIALE  20.0        HENG5      VENTE   FRANCE       ND    R03   
+18872              20.0      BHNR546  MOUVEMENT  VIRTUEL       ND     ND   
+18873              20.0      BHNR546  MOUVEMENT  VIRTUEL       ND     ND   
+18961              20.0      BHNR546  MOUVEMENT  VIRTUEL       ND     ND   
+
+                   Ville CodeSaison  
+1620   PONT SAINTE MARIE  Not Found  
+4297     ILE SAINT DENIS  Not Found  
+18872                 ND       NH24  
+18873                 ND       NH24  
+18961                 ND       NH24  
+
+[5 rows x 24 columns]
+
+---
+
+Ventes totales par famille :
+Famille
+ROBE       1.584335e+07
+CHEMISE    1.026389e+07
+JUPE       6.743608e+06
+PULL       6.459248e+06
+ESP        6.086557e+06
+Name: Total, dtype: float64
+Analyse de la colonne : Designation
+
+Valeurs uniques dans 'Designation' : 10825
+Valeurs manquantes dans 'Designation' : 0
+Nombre de lignes avec des chaînes vides ou uniquement des espaces dans 'Designation' : 600780
+
+Exemples de lignes avec des valeurs vides ou seulement des espaces :
+      IDHistoVente CodeMag  Reception Famille Barcode Designation Couleur  \
+517       10199677    AF54 2024-06-20  ~AVOIR                               
+911       10200071    AF84 2024-06-20  ~AVOIR                               
+1073      10200233    AFA1 2024-06-20  ~AVOIR                               
+1241      10200401    AFC4 2024-06-20  ~AVOIR                               
+1246      10200406    AFC5 2024-06-20  ~AVOIR                               
+
+     LibTaille  PrixAchat  PrixVente  ...  Saison     Motif   TVA  \
+517         TU        0.0      16.00  ...          AV/AVOIR  20.0   
+911         TU        0.0       4.50  ...          AV/AVOIR  20.0   
+1073        TU        0.0      20.00  ...          AV/AVOIR  20.0   
+1241        TU        0.0       8.01  ...          AV/AVOIR  20.0   
+1246        TU        0.0       0.68  ...          AV/AVOIR  20.0   
+
+        CodeArticle TypeVente    Pays  Secteur Region       Ville CodeSaison  
+517   AVOIRSURAVOIR     VENTE  FRANCE       ND    R06      VOIRON  Not Found  
+911   AVOIRSURAVOIR     VENTE  FRANCE       ND     ND          ND  Not Found  
+1073  AVOIRSURAVOIR     VENTE  FRANCE       ND     ND  ATHIS MONS  Not Found  
+1241  AVOIRSURAVOIR     VENTE  FRANCE       ND    R04       AURAY  Not Found  
+1246  AVOIRSURAVOIR     VENTE  FRANCE       ND    R04     SAINTES  Not Found  
+
+[5 rows x 24 columns]
+
+---
+
+                      PrixVente                                           \
+                          count       mean           std    min      25%   
+Designation                                                                
+                       600780.0  55.466559  3.070780e+01 -83.30  38.9000   
+0                           2.0  20.950000  2.679935e+01   2.00  11.4750   
+10                          1.0  34.990000           NaN  34.99  34.9900   
+13                          2.0  29.990000  0.000000e+00  29.99  29.9900   
+15                          2.0  37.445000  1.054296e+01  29.99  33.7175   
+...                         ...        ...           ...    ...      ...   
+[D] Emballage Cadeau      108.0   0.500000  0.000000e+00   0.50   0.5000   
+[E] Emballage Cadeau      114.0   0.600000  5.575623e-16   0.60   0.6000   
+[F] Pochette Bijoux         7.0   0.800000  1.199178e-16   0.80   0.8000   
+[G] Sac Réutilisable       79.0   1.000000  0.000000e+00   1.00   1.0000   
+tRENCH court BEIGE          1.0  89.990000           NaN  89.99  89.9900   
+
+                                                Quantite            ...       \
+                          50%      75%     max     count      mean  ...  75%   
+Designation                                                         ...        
+                       49.000  64.9000  289.90  600780.0  0.180147  ...  1.0   
+0                      20.950  30.4250   39.90       2.0  1.000000  ...  1.0   
+10                     34.990  34.9900   34.99       1.0  1.000000  ...  1.0   
+13                     29.990  29.9900   29.99       2.0  1.000000  ...  1.0   
+15                     37.445  41.1725   44.90       2.0  1.000000  ...  1.0   
+...                       ...      ...     ...       ...       ...  ...  ...   
+[D] Emballage Cadeau    0.500   0.5000    0.50     108.0  1.111111  ...  1.0   
+[E] Emballage Cadeau    0.600   0.6000    0.60     114.0  1.149123  ...  1.0   
+[F] Pochette Bijoux     0.800   0.8000    0.80       7.0  1.000000  ...  1.0   
+[G] Sac Réutilisable    1.000   1.0000    1.00      79.0  1.075949  ...  1.0   
+tRENCH court BEIGE     89.990  89.9900   89.99       1.0  1.000000  ...  1.0   
+
+                               Remise                                    \
+                        max     count       mean        std   min   25%   
+Designation                                                               
+                       78.0  600780.0  25.956427  26.197862 -88.0   0.0   
+0                       1.0       2.0   0.000000   0.000000   0.0   0.0   
+10                      1.0       1.0  10.000000        NaN  10.0  10.0   
+13                      1.0       2.0   0.000000   0.000000   0.0   0.0   
+15                      1.0       2.0   0.000000   0.000000   0.0   0.0   
+...                     ...       ...        ...        ...   ...   ...   
+[D] Emballage Cadeau    2.0     108.0   6.574074  16.472125   0.0   0.0   
+[E] Emballage Cadeau    4.0     114.0   6.745614  18.456748   0.0   0.0   
+[F] Pochette Bijoux     1.0       7.0  57.142857  53.452248   0.0   0.0   
+[G] Sac Réutilisable    6.0      79.0  11.518987  21.248747   0.0   0.0   
+tRENCH court BEIGE      1.0       1.0   0.000000        NaN   0.0   0.0   
+
+                                            
+                         50%    75%    max  
+Designation                                 
+                        30.0   51.0  100.0  
+0                        0.0    0.0    0.0  
+10                      10.0   10.0   10.0  
+13                       0.0    0.0    0.0  
+15                       0.0    0.0    0.0  
+...                      ...    ...    ...  
+[D] Emballage Cadeau     0.0    0.0  100.0  
+[E] Emballage Cadeau     0.0    0.0  100.0  
+[F] Pochette Bijoux    100.0  100.0  100.0  
+[G] Sac Réutilisable     0.0   15.0  100.0  
+tRENCH court BEIGE       0.0    0.0    0.0  
+
+[10825 rows x 24 columns]
+      IDHistoVente CodeMag  Reception Famille Barcode Designation Couleur  \
+517       10199677    AF54 2024-06-20  ~AVOIR                               
+911       10200071    AF84 2024-06-20  ~AVOIR                               
+1073      10200233    AFA1 2024-06-20  ~AVOIR                               
+1241      10200401    AFC4 2024-06-20  ~AVOIR                               
+1246      10200406    AFC5 2024-06-20  ~AVOIR                               
+
+     LibTaille  PrixAchat  PrixVente  ...  Saison     Motif   TVA  \
+517         TU        0.0      16.00  ...          AV/AVOIR  20.0   
+911         TU        0.0       4.50  ...          AV/AVOIR  20.0   
+1073        TU        0.0      20.00  ...          AV/AVOIR  20.0   
+1241        TU        0.0       8.01  ...          AV/AVOIR  20.0   
+1246        TU        0.0       0.68  ...          AV/AVOIR  20.0   
+
+        CodeArticle TypeVente    Pays  Secteur Region       Ville CodeSaison  
+517   AVOIRSURAVOIR     VENTE  FRANCE       ND    R06      VOIRON  Not Found  
+911   AVOIRSURAVOIR     VENTE  FRANCE       ND     ND          ND  Not Found  
+1073  AVOIRSURAVOIR     VENTE  FRANCE       ND     ND  ATHIS MONS  Not Found  
+1241  AVOIRSURAVOIR     VENTE  FRANCE       ND    R04       AURAY  Not Found  
+1246  AVOIRSURAVOIR     VENTE  FRANCE       ND    R04     SAINTES  Not Found  
+
+[5 rows x 24 columns]
+Analyse de la colonne : Couleur
+
+Valeurs uniques dans 'Couleur' : 2178
+Valeurs manquantes dans 'Couleur' : 8487
+Nombre de lignes avec des chaînes vides ou uniquement des espaces dans 'Couleur' : 660201
+
+Exemples de lignes avec des valeurs vides ou seulement des espaces :
+    IDHistoVente CodeMag  Reception  Famille Barcode  \
+45      10199205   AF21C 2024-06-20  ~DIVERS           
+47      10199207   AF21C 2024-06-20  ~DIVERS           
+51      10199211   AF21C 2024-06-20  ~DIVERS           
+55      10199215   AF21C 2024-06-20  ~DIVERS           
+59      10199219   AF21C 2024-06-20  ~DIVERS           
+
+                   Designation Couleur LibTaille  PrixAchat  PrixVente  ...  \
+45  LIVRAISON A DOMICILE - UPS                TU        0.0        0.0  ...   
+47  LIVRAISON A DOMICILE - UPS                TU        0.0        0.0  ...   
+51  LIVRAISON A DOMICILE - UPS                TU        0.0        0.0  ...   
+55  LIVRAISON A DOMICILE - UPS                TU        0.0        0.0  ...   
+59  LIVRAISON A DOMICILE - UPS                TU        0.0        0.0  ...   
+
+    Saison  Motif  TVA  CodeArticle TypeVente    Pays  Secteur Region Ville  \
+45                 0.0     SHIPPING     VENTE  FRANCE       ND     ND    ND   
+47                 0.0     SHIPPING     VENTE  FRANCE       ND     ND    ND   
+51                 0.0     SHIPPING     VENTE  FRANCE       ND     ND    ND   
+55                 0.0     SHIPPING     VENTE  FRANCE       ND     ND    ND   
+59                 0.0     SHIPPING     VENTE  FRANCE       ND     ND    ND   
+
+   CodeSaison  
+45  Not Found  
+47  Not Found  
+51  Not Found  
+55  Not Found  
+59  Not Found  
+
+[5 rows x 24 columns]
+
+---
+
+Analyse de la colonne : LibTaille
+
+Valeurs uniques dans 'LibTaille' : 34
+Valeurs manquantes dans 'LibTaille' : 0
+Nombre de lignes avec des chaînes vides ou uniquement des espaces dans 'LibTaille' : 300699
+
+Exemples de lignes avec des valeurs vides ou seulement des espaces :
+         IDHistoVente CodeMag  Reception Famille        Barcode Designation  \
+1836589      25504107    A225 2024-12-02     BLG  3606848328800         NAN   
+1836590      25504108    A225 2024-12-02     BLG  3606848364518         NAN   
+1836591      25504109    A225 2024-12-02     BLG  3606847772116         NAN   
+1836592      25504110    A225 2024-12-02     BLG  3606848353086         NAN   
+1836593      25504111    A225 2024-12-02     BLG  3606848269325         NAN   
+
+        Couleur LibTaille  PrixAchat  PrixVente  ...  Saison  Motif   TVA  \
+1836589     NAN                  0.0      59.00  ...            BLG  21.0   
+1836590     NAN                  0.0      89.00  ...            BLG  21.0   
+1836591     NAN                  0.0      34.99  ...            BLG  21.0   
+1836592     NAN                  0.0      44.90  ...            BLG  21.0   
+1836593     NAN                  0.0      54.99  ...            BLG  21.0   
+
+         CodeArticle TypeVente Pays  Secteur Region Ville CodeSaison  
+1836589                  VENTE                                        
+1836590                  VENTE                                        
+1836591                  VENTE                                        
+1836592                  VENTE                                        
+1836593                  VENTE                                        
+
+[5 rows x 24 columns]
+
+---
+
+Analyse de la colonne : Saison
+
+Valeurs uniques dans 'Saison' : 40
+Valeurs manquantes dans 'Saison' : 3555
+Nombre de lignes avec des chaînes vides ou uniquement des espaces dans 'Saison' : 700138
+
+Exemples de lignes avec des valeurs vides ou seulement des espaces :
+    IDHistoVente CodeMag  Reception  Famille Barcode  \
+45      10199205   AF21C 2024-06-20  ~DIVERS           
+47      10199207   AF21C 2024-06-20  ~DIVERS           
+51      10199211   AF21C 2024-06-20  ~DIVERS           
+55      10199215   AF21C 2024-06-20  ~DIVERS           
+59      10199219   AF21C 2024-06-20  ~DIVERS           
+
+                   Designation Couleur LibTaille  PrixAchat  PrixVente  ...  \
+45  LIVRAISON A DOMICILE - UPS     NAN        TU        0.0        0.0  ...   
+47  LIVRAISON A DOMICILE - UPS     NAN        TU        0.0        0.0  ...   
+51  LIVRAISON A DOMICILE - UPS     NAN        TU        0.0        0.0  ...   
+55  LIVRAISON A DOMICILE - UPS     NAN        TU        0.0        0.0  ...   
+59  LIVRAISON A DOMICILE - UPS     NAN        TU        0.0        0.0  ...   
+
+    Saison  Motif  TVA  CodeArticle TypeVente    Pays  Secteur Region Ville  \
+45                 0.0     SHIPPING     VENTE  FRANCE       ND     ND    ND   
+47                 0.0     SHIPPING     VENTE  FRANCE       ND     ND    ND   
+51                 0.0     SHIPPING     VENTE  FRANCE       ND     ND    ND   
+55                 0.0     SHIPPING     VENTE  FRANCE       ND     ND    ND   
+59                 0.0     SHIPPING     VENTE  FRANCE       ND     ND    ND   
+
+   CodeSaison  
+45  Not Found  
+47  Not Found  
+51  Not Found  
+55  Not Found  
+59  Not Found  
+
+[5 rows x 24 columns]
+
+---
+
+Analyse de la colonne : CodeSaison
+
+Valeurs uniques dans 'CodeSaison' : 26
+Valeurs manquantes dans 'CodeSaison' : 0
+Nombre de lignes avec des chaînes vides ou uniquement des espaces dans 'CodeSaison' : 369445
+
+Exemples de lignes avec des valeurs vides ou seulement des espaces :
+         IDHistoVente  CodeMag  Reception Famille        Barcode Designation  \
+1800374      25467892  D_BONDY 2024-12-04    ROBE  3606848520686     SURI R1   
+1800375      25467893  D_BONDY 2024-12-04    ROBE  3606848520693     SURI R1   
+1800376      25467894  D_BONDY 2024-12-04    ROBE  3606848520709     SURI R1   
+1800377      25467895  D_BONDY 2024-12-04    ROBE  3606848520716     SURI R1   
+1800378      25467896  D_BONDY 2024-12-04    ROBE  3606848520723     SURI R1   
+
+        Couleur LibTaille  PrixAchat  PrixVente  ...  Saison  Motif   TVA  \
+1800374    G05G        34       12.0       64.0  ...    NH24         20.0   
+1800375    G05G        36       12.0       64.0  ...    NH24         20.0   
+1800376    G05G        38       12.0       64.0  ...    NH24         20.0   
+1800377    G05G        40       12.0       64.0  ...    NH24         20.0   
+1800378    G05G        42       12.0       64.0  ...    NH24         20.0   
+
+         CodeArticle  TypeVente Pays  Secteur Region Ville CodeSaison  
+1800374      BHNR947  MOUVEMENT                                        
+1800375      BHNR947  MOUVEMENT                                        
+1800376      BHNR947  MOUVEMENT                                        
+1800377      BHNR947  MOUVEMENT                                        
+1800378      BHNR947  MOUVEMENT                                        
+
+[5 rows x 24 columns]
+
+---
+
+Analyse de la colonne : Motif
+
+Valeurs uniques dans 'Motif' : 150
+Valeurs manquantes dans 'Motif' : 44676
+Nombre de lignes avec des chaînes vides ou uniquement des espaces dans 'Motif' : 1214281
+
+Exemples de lignes avec des valeurs vides ou seulement des espaces :
+    IDHistoVente CodeMag  Reception Famille        Barcode    Designation  \
+0       10199160    AF01 2024-06-20    ROBE  3606848260094     VANILLE R1   
+1       10199161    AF01 2024-06-20    ROBE  3606848260254     VANILLE R1   
+10      10199170    AF01 2024-06-20    ROBE  3606848318757  PELOU R1 VERT   
+18      10199178    AF01 2024-06-20    ROBE  3606848307423    EGLANTIE R1   
+21      10199181    AF01 2024-06-20    ROBE  3606848240256    EGLANTIE R1   
+
+         Couleur LibTaille  PrixAchat  PrixVente  ...  Total  Saison  Motif  \
+0   0772 (ROUGE)        46        0.0      59.99  ...  59.99    NE24          
+1           0625        46        0.0      59.99  ...  59.99    NE24          
+10          0889        36        0.0      69.99  ...  69.99    NE24          
+18          0078        38        0.0      69.99  ...  69.99    NH24          
+21          0761        36        0.0      74.99  ...  74.99    NE24          
+
+     TVA CodeArticle TypeVente    Pays Secteur Region   Ville  
+0   20.0    AENR272A     VENTE  FRANCE      ND    R05  MONACO  
+1   20.0    AENR272A     VENTE  FRANCE      ND    R05  MONACO  
+10  20.0    AENR224A     VENTE  FRANCE      ND    R05  MONACO  
+18  20.0    AENR255A     VENTE  FRANCE      ND    R05  MONACO  
+21  20.0    AENR264A     VENTE  FRANCE      ND    R05  MONACO  
+
+[5 rows x 23 columns]
+
+---
+
+Distribution des motifs :
+Motif
+            1214281
+ESP          492467
+SOLDES2      274824
+MINIPRIX     236822
+SOLDES       192685
+Name: count, dtype: int64
+Analyse de la colonne : CodeArticle
+
+Valeurs uniques dans 'CodeArticle' : 9857
+Valeurs manquantes dans 'CodeArticle' : 0
+Nombre de lignes avec des chaînes vides ou uniquement des espaces dans 'CodeArticle' : 598388
+
+Exemples de lignes avec des valeurs vides ou seulement des espaces :
+       IDHistoVente CodeMag  Reception Famille        Barcode Designation  \
+91325      10439340    C001 2024-06-28          8431147282912         NAN   
+91326      10439341    C001 2024-06-28          3606848266874         NAN   
+91327      10439342    C001 2024-06-28          3606848266881         NAN   
+91328      10439343    C001 2024-06-28          3606847900366         NAN   
+91329      10439344    C001 2024-06-28          3606848264214         NAN   
+
+      Couleur LibTaille  PrixAchat  PrixVente  ...  Total  Saison  Motif  \
+91325     NAN        TU        0.0      83.40  ...  83.40     NAN    ITA   
+91326     NAN        TU        0.0      62.30  ...  62.30     NAN    ITA   
+91327     NAN        TU        0.0      89.00  ...  89.00     NAN    ITA   
+91328     NAN        TU        0.0      47.40  ...  47.40     NAN    ITA   
+91329     NAN        TU        0.0      29.33  ...  29.33     NAN    ITA   
+
+        TVA CodeArticle TypeVente    Pays Secteur Region    Ville  
+91325  22.0                 VENTE  ITALIE      ND     ND  VENEZIA  
+91326  22.0                 VENTE  ITALIE      ND     ND  VENEZIA  
+91327  22.0                 VENTE  ITALIE      ND     ND  VENEZIA  
+91328  22.0                 VENTE  ITALIE      ND     ND  VENEZIA  
+91329  22.0                 VENTE  ITALIE      ND     ND  VENEZIA  
+
+[5 rows x 23 columns]
+
+---
+
+Distribution des codes d'articles :
+CodeArticle
+NAN         598388
+ZNMS052     106844
+ZNMS051      82259
+SHIPPING     39156
+BHNU409      19225
+Name: count, dtype: int64
+Analyse de la colonne : TypeVente
+
+Valeurs uniques dans 'TypeVente' : 149
+Valeurs manquantes dans 'TypeVente' : 0
+Nombre de lignes avec des chaînes vides ou uniquement des espaces dans 'TypeVente' : 0
+
+---
+
+Distribution des types de vente :
+TypeVente
+VENTE        2512424
+MOUVEMENT     293882
+-> DBRET      212423
+LIVRAISON     167846
+-> DBTUN      111300
+              ...   
+-> AF93            2
+-> F713            2
+-> F542            1
+-> F442            1
+DEVIS              1
+Name: count, Length: 149, dtype: int64
+Analyse de la colonne : Pays
+
+Valeurs uniques dans 'Pays' : 8
+Valeurs manquantes dans 'Pays' : 0
+Nombre de lignes avec des chaînes vides ou uniquement des espaces dans 'Pays' : 369445
+
+Exemples de lignes avec des valeurs vides ou seulement des espaces :
+         IDHistoVente  CodeMag  Reception Famille        Barcode Designation  \
+1800374      25467892  D_BONDY 2024-12-04    ROBE  3606848520686     SURI R1   
+1800375      25467893  D_BONDY 2024-12-04    ROBE  3606848520693     SURI R1   
+1800376      25467894  D_BONDY 2024-12-04    ROBE  3606848520709     SURI R1   
+1800377      25467895  D_BONDY 2024-12-04    ROBE  3606848520716     SURI R1   
+1800378      25467896  D_BONDY 2024-12-04    ROBE  3606848520723     SURI R1   
+
+        Couleur LibTaille  PrixAchat  PrixVente  ...  Total  Saison  Motif  \
+1800374    G05G        34       12.0       64.0  ...   24.0    NH24    NAN   
+1800375    G05G        36       12.0       64.0  ...   36.0    NH24    NAN   
+1800376    G05G        38       12.0       64.0  ...   36.0    NH24    NAN   
+1800377    G05G        40       12.0       64.0  ...   36.0    NH24    NAN   
+1800378    G05G        42       12.0       64.0  ...   24.0    NH24    NAN   
+
+          TVA CodeArticle  TypeVente  Pays Secteur Region Ville  
+1800374  20.0     BHNR947  MOUVEMENT                             
+1800375  20.0     BHNR947  MOUVEMENT                             
+1800376  20.0     BHNR947  MOUVEMENT                             
+1800377  20.0     BHNR947  MOUVEMENT                             
+1800378  20.0     BHNR947  MOUVEMENT                             
+
+[5 rows x 23 columns]
+
+---
+
+Distribution des pays :
+Pays
+FRANCE      2574748
+             369445
+VIRTUEL      311901
+ESPAGNE      219929
+BELGIQUE      66982
+PORTUGAL      30955
+ITALIE        27283
+Other          3856
+Name: count, dtype: int64
+Analyse de la colonne : Secteur
+
+Valeurs uniques dans 'Secteur' : 3
+Valeurs manquantes dans 'Secteur' : 0
+Nombre de lignes avec des chaînes vides ou uniquement des espaces dans 'Secteur' : 369445
+
+Exemples de lignes avec des valeurs vides ou seulement des espaces :
+         IDHistoVente  CodeMag  Reception Famille        Barcode Designation  \
+1800374      25467892  D_BONDY 2024-12-04    ROBE  3606848520686     SURI R1   
+1800375      25467893  D_BONDY 2024-12-04    ROBE  3606848520693     SURI R1   
+1800376      25467894  D_BONDY 2024-12-04    ROBE  3606848520709     SURI R1   
+1800377      25467895  D_BONDY 2024-12-04    ROBE  3606848520716     SURI R1   
+1800378      25467896  D_BONDY 2024-12-04    ROBE  3606848520723     SURI R1   
+
+        Couleur LibTaille  PrixAchat  PrixVente  ...  Total  Saison  Motif  \
+1800374    G05G        34       12.0       64.0  ...   24.0    NH24    NAN   
+1800375    G05G        36       12.0       64.0  ...   36.0    NH24    NAN   
+1800376    G05G        38       12.0       64.0  ...   36.0    NH24    NAN   
+1800377    G05G        40       12.0       64.0  ...   36.0    NH24    NAN   
+1800378    G05G        42       12.0       64.0  ...   24.0    NH24    NAN   
+
+          TVA CodeArticle  TypeVente  Pays Secteur Region Ville  
+1800374  20.0     BHNR947  MOUVEMENT   NAN                       
+1800375  20.0     BHNR947  MOUVEMENT   NAN                       
+1800376  20.0     BHNR947  MOUVEMENT   NAN                       
+1800377  20.0     BHNR947  MOUVEMENT   NAN                       
+1800378  20.0     BHNR947  MOUVEMENT   NAN                       
+
+[5 rows x 23 columns]
+
+---
+
+Distribution des Secteurs :
+Secteur
+ND         3221351
+            369445
+NAF SUD      14303
+Name: count, dtype: int64
+Analyse de la colonne : Region
+
+Valeurs uniques dans 'Region' : 8
+Valeurs manquantes dans 'Region' : 0
+Nombre de lignes avec des chaînes vides ou uniquement des espaces dans 'Region' : 369445
+
+Exemples de lignes avec des valeurs vides ou seulement des espaces :
+         IDHistoVente  CodeMag  Reception Famille        Barcode Designation  \
+1800374      25467892  D_BONDY 2024-12-04    ROBE  3606848520686     SURI R1   
+1800375      25467893  D_BONDY 2024-12-04    ROBE  3606848520693     SURI R1   
+1800376      25467894  D_BONDY 2024-12-04    ROBE  3606848520709     SURI R1   
+1800377      25467895  D_BONDY 2024-12-04    ROBE  3606848520716     SURI R1   
+1800378      25467896  D_BONDY 2024-12-04    ROBE  3606848520723     SURI R1   
+
+        Couleur LibTaille  PrixAchat  PrixVente  ...  Total  Saison  Motif  \
+1800374    G05G        34       12.0       64.0  ...   24.0    NH24    NAN   
+1800375    G05G        36       12.0       64.0  ...   36.0    NH24    NAN   
+1800376    G05G        38       12.0       64.0  ...   36.0    NH24    NAN   
+1800377    G05G        40       12.0       64.0  ...   36.0    NH24    NAN   
+1800378    G05G        42       12.0       64.0  ...   24.0    NH24    NAN   
+
+          TVA CodeArticle  TypeVente  Pays Secteur Region Ville  
+1800374  20.0     BHNR947  MOUVEMENT   NAN     NAN               
+1800375  20.0     BHNR947  MOUVEMENT   NAN     NAN               
+1800376  20.0     BHNR947  MOUVEMENT   NAN     NAN               
+1800377  20.0     BHNR947  MOUVEMENT   NAN     NAN               
+1800378  20.0     BHNR947  MOUVEMENT   NAN     NAN               
+
+[5 rows x 23 columns]
+
+---
+
+Distribution des Region :
+Region
+ND     920490
+R03    573775
+R04    405649
+       369445
+R02    365933
+R06    343378
+R05    320959
+R01    305470
+Name: count, dtype: int64
+Analyse de la colonne : Ville
+
+Valeurs uniques dans 'Ville' : 207
+Valeurs manquantes dans 'Ville' : 0
+Nombre de lignes avec des chaînes vides ou uniquement des espaces dans 'Ville' : 369445
+
+Exemples de lignes avec des valeurs vides ou seulement des espaces :
+         IDHistoVente  CodeMag  Reception Famille        Barcode Designation  \
+1800374      25467892  D_BONDY 2024-12-04    ROBE  3606848520686     SURI R1   
+1800375      25467893  D_BONDY 2024-12-04    ROBE  3606848520693     SURI R1   
+1800376      25467894  D_BONDY 2024-12-04    ROBE  3606848520709     SURI R1   
+1800377      25467895  D_BONDY 2024-12-04    ROBE  3606848520716     SURI R1   
+1800378      25467896  D_BONDY 2024-12-04    ROBE  3606848520723     SURI R1   
+
+        Couleur LibTaille  PrixAchat  PrixVente  ...  Total  Saison  Motif  \
+1800374    G05G        34       12.0       64.0  ...   24.0    NH24    NAN   
+1800375    G05G        36       12.0       64.0  ...   36.0    NH24    NAN   
+1800376    G05G        38       12.0       64.0  ...   36.0    NH24    NAN   
+1800377    G05G        40       12.0       64.0  ...   36.0    NH24    NAN   
+1800378    G05G        42       12.0       64.0  ...   24.0    NH24    NAN   
+
+          TVA CodeArticle  TypeVente  Pays Secteur Region Ville  
+1800374  20.0     BHNR947  MOUVEMENT   NAN     NAN    NAN        
+1800375  20.0     BHNR947  MOUVEMENT   NAN     NAN    NAN        
+1800376  20.0     BHNR947  MOUVEMENT   NAN     NAN    NAN        
+1800377  20.0     BHNR947  MOUVEMENT   NAN     NAN    NAN        
+1800378  20.0     BHNR947  MOUVEMENT   NAN     NAN    NAN        
+
+[5 rows x 23 columns]
+
+---
+
+Distribution des Villes :
+Ville
+ND                                   568510
+                                     369445
+PARIS                                132878
+LYON                                  71404
+PONT SAINTE MARIE                     71080
+                                      ...  
+COMO                                    685
+VICENZA                                 621
+BOLOGNA                                 590
+ONET LE CHATEAU                         502
+SANTIAGO DE COMPOSTELA - A CORUNA       306
+Name: count, Length: 207, dtype: int64
+Nombre de doublons détectés (hors 'IDHistoVente') : 408758
+Nombre de valeurs aberrantes dans PrixAchat : 383286
+Bornes : [0.0, 0.0]
+count    2.287482e+06
+mean     3.681908e+00
+std      1.430009e+01
+min      0.000000e+00
+25%      0.000000e+00
+50%      0.000000e+00
+75%      0.000000e+00
+max      2.499900e+02
+Name: PrixAchat, dtype: float64
+Pourcentage des lignes avec 'PrixAchat' égal à 0 : 83.24%
+count    383286.000000
+mean         21.973927
+std          28.609144
+min           0.010000
+25%           1.000000
+50%          10.500000
+75%          35.990000
+max         249.990000
+Name: PrixAchat, dtype: float64
+Nombre de valeurs aberrantes (PrixAchat > 0) : 8786
+Bornes : [-51.48, 88.47]
+Nombre de ventes à perte : 11594
+count    383286.000000
+mean         24.271718
+std          26.969277
+min         -60.990000
+25%           0.000000
+50%          19.990000
+75%          39.500000
+max         182.500000
+Name: MargeBrute, dtype: float64
+Nombre de valeurs aberrantes dans PrixVente : 97924
+Bornes : [-1.250000000000007, 95.15]
+Empty DataFrame
+Columns: [PrixVente, Designation]
+Index: []
+         PrixVente  Designation
+101834      103.90          NAN
+2546011     219.00     ANAYA M2
+2230110     159.99    BOBBIE K1
+1540779     189.00  ACHAMEAU M1
+2412830     149.99  MONALISA M1
+Corrélation entre 'Prix' et 'PrixAchat': 
+               Prix  PrixAchat
+Prix       1.000000   0.000218
+PrixAchat  0.000218   1.000000
+Nombre de valeurs aberrantes dans Prix : 79981
+Bornes : [-24.485, 99.475]
+      IDHistoVente CodeMag    Prix  Quantite   Total
+366       10199526    AF33  159.99         1   95.99
+387       10199547    AF33  159.99         1   95.99
+749       10199909    AF79  159.99         1   95.99
+835       10199995    AF84  100.50        -1 -100.50
+1945      10201105    F294  159.99         1   95.99
+Nombre de lignes avant suppression des outliers : 2287482
+Nombre de lignes après suppression des outliers : 2207501
+Nombre de valeurs aberrantes dans Quantite : 60026
+Bornes : [1.0, 1.0]
+     IDHistoVente CodeMag  Quantite  Total
+356      10199516    AF28        -1 -40.00
+442      10199602    AF41        -1 -44.99
+445      10199605    AF41        -1 -49.99
+507      10199667    AF53        -1 -32.99
+634      10199794    AF62        -1 -32.48
+Nombre de valeurs aberrantes dans Total : 10119
+Bornes : [-75.0, 125.0]
+       CodeMag  Quantite   Remise  Total
+59465     AF36         1 -114.286  15.00
+59496     AF36         1 -135.714  16.50
+59497     AF36         1 -114.286  15.00
+299519    F742         1 -149.962  64.99
+378835    F341         1 -164.647  44.99
+Nombre de valeurs aberrantes dans Total : 0
+Bornes : [-75.0, 125.0]
+Nombre de valeurs aberrantes dans Total : 172253
+Bornes : [-13.5, 62.5]
+[ 0.         40.0114     40.0062     ... 34.66666667 36.14285714
+ 50.84745763]
+Erreur moyenne :  9.433709069684895
+Nombre de lignes différentes :  700250
+Erreur moyenne avec TVA : 15.845747218149839
+Nombre de lignes différentes avec TVA : 2249385
+### Détermination de l’équation de la colonne 'Total' pour df_histovente
+ - Hypothèse testée : Total = PrixVente × Quantite × (1 - Remise / 100)
+   > Erreur moyenne obtenue : 9.43
+   > Nombre de lignes différentes : 700250
+ - Hypothèse avec TVA : Total = PrixVente × Quantite × (1 - Remise / 100) × (1 + TVA / 100)
+   > Erreur moyenne obtenue : 15.84
+   > Nombre de lignes différentes : 2 249 385
+ - Conclusion : l’hypothèse sans TVA est légèrement meilleure mais l’erreur reste significative.
+   Le champ 'Total' semble ne pas être strictement dérivé de ces colonnes, ou bien il contient des arrondis ou un calcul métier non documenté.
+### Décision concernant la colonne 'Total' dans la table df_histovente
+ - Aucune valeur manquante détectée dans la colonne 'Total'.
+ - Analyse des écarts entre 'Total' et la valeur recalculée 'Total_calcule' (PrixVente * Quantite * (1 - Remise/100))
+   a révélé plus de 500 000 lignes avec un écart supérieur à 1 dinar.
+ - La moyenne de l'erreur est d'environ 9.43 dinars (sans prise en compte de la TVA).
+ - Pour assurer la cohérence des données, les valeurs de 'Total' ont été remplacées par 'Total_calcule'
+   uniquement lorsque l'écart absolu dépasse 1 dinar.
+ - Cette méthode corrige les erreurs potentielles dans 'Total' tout en conservant les valeurs fiables.
+Quantité totale vendue : 4797
+Prix unitaire moyen : 114.86 €
+Valeurs manquantes dans chaque colonne :
+IDHistoVente        0
+CodeMag             0
+Reception           0
+Famille             0
+Barcode          8559
+Designation         0
+Couleur          8450
+LibTaille           0
+Quantite            0
+Total               0
+Saison           3522
+Motif           43660
+Mois                0
+dtype: int64
+### Décisions de nettoyage pour la table : df_histovente
+ - Suppression de la colonne : LigneTicket
+ - Suppression de la colonne : Observation
+ - Suppression de la colonne : PrixVenteML
+ - Suppression de la colonne : PrixAchatML
+ - Suppression de la colonne : PrixML
+ - Suppression de la colonne : Defect_trt
+ - Suppression de la colonne : VATAmount
+ - Suppression de la colonne : DiscountAmount
+ - Suppression de la colonne : isSynchronised
+ - Suppression de la colonne : TotalML
+ - Suppression de la colonne : TotalHT
+ - Suppression de la colonne : TauxDeviseML
+ - Suppression de la colonne : DeviseML
+ - Suppression de la colonne : isFacture
+ - Suppression de la colonne : ligne
+ - Suppression de la colonne : DiscountPercentage
+ - Suppression de la colonne : StoreCategory
+ - Suppression de la colonne : Date
+ - Suppression de la colonne : ArCouleur
+ - Suppression de la colonne : CodeSaison
+ - Suppression de la colonne : IDArSaison
+ - Suppression de la colonne : Secteur
+ - Suppression de la colonne : Region
+ - Suppression de la colonne : CodeBarre
+ - Suppression de la colonne : IDMagasin
+ - Suppression de la colonne :  IDArFamille
+ - Suppression de la colonne : IDArticle
+ - Suppression de la colonne : IDTicket
+ - Suppression de la colonne : IDFactureDiva
+ - Suppression de la colonne : IDArCouleur
+ - Suppression de la colonne : IDTaille
+ - Suppression de la colonne :  IDVille
+ - Suppression de la colonne :  IDRegion 
+ - Suppression de la colonne :  IDSecteur
+ - Suppression de la colonne :   IDPays
+ - Suppression de la colonne :   IDLigneTicketClient
+ - Suppression de la colonne : Couleur
+ - Suppression de la colonne :  Famille
+ - Suppression de la colonne : Designation
+ - Suppression de la colonne : LibTaille 
+ - Suppression de la colonne : Saison
+ - Suppression de la colonne : Motif 
+ - Suppression de la colonne :  Remise
+ - Suppression de la colonne :  PrixVente
+ - Suppression de la colonne :  PrixAchat
+ - Suppression de la colonne :  Prix
+ - Suppression de la colonne :   TVA
+ - Suppression de la colonne :   TypeVente
+ - Suppression des lignes où 'TypeVente' != 'VENTE'
+ - Suppression des lignes où Famille='NAF NAF'
+ - Suppression des lignes où 'Barcode' est manquant
+Colonnes restantes après nettoyage : ['IDHistoVente', 'CodeMag', 'Reception', 'Barcode', 'Quantite', 'Total','Pays','Ville']
+
+Taille de la table après nettoyage : 2267969 lignes et 8 colonnes
+ EDA de la table: article
+
+➡ Dimensions: 23678 lignes, 120 colonnes
+
+➡ Aperçu des premières lignes:
+    IDAr_Collection  IDArticle              Code  \
+0                0          2           BHNP282   
+1                0          5  Report à Nouveau   
+2                2          6            AENC88   
+3                0          7          AENU104A   
+4                0          8         AENU102AA   
+
+                               Article  IDAr_Couleur  IDArFamille  \
+0                        CITY P1 BLACK             0           35   
+1                     Report à Nouveau             0            0   
+2              LOUISON C1 LOUISON NOIR           119            2   
+3        NATALIA ECRU LUREX LIGHT GOLD           120            4   
+4  NANNI GRIS CHAINE SILVER LUREX-2002           129            4   
+
+      SaisiPar     SaisiLe   ModifiePar   ModifieLe  ...  Publier  \
+0  superviseur  2023-11-02  superviseur  2024-09-18  ...        0   
+1               2023-11-02                     None  ...        0   
+2  superviseur  2023-11-02  superviseur  2023-11-20  ...        0   
+3  superviseur  2023-11-02  superviseur  2023-10-31  ...        0   
+4  superviseur  2023-11-02  superviseur  2023-11-06  ...        0   
+
+   CompositionMatiere  IDAr_Looks  PrixOutlet  Matiere  Ordre  \
+0                None           0         0.0     None      0   
+1                None           0         0.0     None      0   
+2                None           0         0.0     None      0   
+3                None           0         0.0     None      0   
+4                None           0         0.0     None      0   
+
+  TauxCommissionCA  CODE_OLD  IDPlanComptable PrixEtude  
+0              0.0                          0       0.0  
+1              0.0                          0       0.0  
+2              0.0                          0       0.0  
+3              0.0                          0       0.0  
+4              0.0                          0       0.0  
+
+[5 rows x 120 columns] 
+
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 23678 entries, 0 to 23677
+Columns: 120 entries, IDAr_Collection to PrixEtude
+dtypes: float64(32), int64(62), object(26)
+memory usage: 21.7+ MB
+➡ Types de données:
+ None 
+
+➡ Valeurs manquantes:
+ SaisiLe                         154
+ModifieLe                     16233
+Image                         23678
+Observations                   7201
+DateValidationNomenclature    23675
+Dimensions                    23678
+ArticleLong                    4855
+DateMEP                       18548
+CompositionMatiere            22111
+Matiere                       23608
+dtype: int64 
+
+➡ Colonnes avec peu de valeurs uniques <=10:
+  - Etat: [1 2 0 3]
+  - IDGamme: [0]
+  - IDClient: [0]
+  - TempsClient: [0.]
+  - TauxTVA: [ 0.   -1.    0.2   0.21]
+  - Image: [None]
+  - IdProcess: [0]
+  - prixMP: [0.]
+  - CodeDouane: ['' 'DDP' 'chaussure ']
+  - Valeur: [0.]
+  - Cadence: [0.]
+  - IdArticleBase: [0]
+  - SemiFini: [0]
+  - PoidsBrut: [ 0.    2.    0.25  0.15  1.   10.    0.3  99.    0.1 ]
+  - ValeurTissu: [0.]
+  - ValeurFourniture: [0.]
+  - ValeurMP: [0.]
+  - TypeTarif: [0]
+  - IdMeilleurOF: [0]
+  - NomenclatureValide: [0 1]
+  - BaseStylisme: ['']
+  - IDPatronnage: [-1  0]
+  - IDTypeMatiereBase: [0]
+  - IDVarianteModele: [0]
+  - IDGenre: [0]
+  - IDBroderie: [0]
+  - IDSerigraphie: [0]
+  - IDGarniture: [0]
+  - IDTypeAccessoire: [0]
+  - IDTransfert: [0]
+  - IDCouleurGarniture: [0]
+  - IDCouleurBroderie: [0]
+  - IDCouleurSerigraphie: [0]
+  - PrixEmballage: [0.]
+  - StockMin: [0]
+  - StockAlerte: [0]
+  - AppliqueFodec: [1 0]
+  - ValeurMPEuro: [0.]
+  - ValeurMPAutre: [0.]
+  - TypeArticleService: [  0 255   1]
+  - ValeurMPTunisie: [0.]
+  - ValeurMPEuromed: [0.]
+  - AQL: [0.]
+  - AQLMineur: [0.]
+  - IDNiveauControle: [0]
+  - AQLCritique: [0.]
+  - IDCategorie: [0]
+  - DateValidationNomenclature: [None datetime.date(2024, 5, 3) datetime.date(2024, 7, 20)
+ datetime.date(2024, 8, 12)]
+  - NomenclatureValidePar: ['' 'benoit.dupuy' 'superviseur']
+  - IDCategoriereclamation: [0]
+  - IDCartouche: [0]
+  - IDArticleParent: [0]
+  - isParent: [0]
+  - QteFils: [0]
+  - NbrPiecesColis: [   0 2484    1    2]
+  - NbrColisPalette: [0 1 4]
+  - Dimensions: [None]
+  - TempsAtelier: [0.]
+  - TempsFinitions: [0.]
+  - IDTypeMatelassage: [0]
+  - IDMP: [0]
+  - IsMP: [0]
+  - IDDecorArticle: [0]
+  - IsSemiFini: [0]
+  - PoidsEmballage: [0. 1.]
+  - TempsUnitaire: [0.]
+  - IDcomplexite: [-1  0]
+  - TauxSondageQlte: [0.]
+  - IDNorme: [0]
+  - Emballage: ['' 'POLYBAG']
+  - Boutonnage: ['' 'Chemise-Chemisier']
+  - PieceCarton: [255   0   1   2]
+  - SupportArt: ['' 'PAP Prêt à porter']
+  - ReseauArt: ['' '7']
+  - DDV: ['']
+  - FraisTransport: [0.]
+  - AutresFrais: [0.]
+  - IDFibreComposition: [ 0 -1 73]
+  - IDArticleEtqEntretien: [0]
+  - IDSupportArticle: [0 1 6 2 4 5 3]
+  - Ecologique: [0]
+  - TauxDefectueux: [0.]
+  - Publier: [0]
+  - IDAr_Looks: [0 1 8 2 6 3 4 5 9]
+  - PrixOutlet: [ 0. 20.  1. -1. 10.]
+  - Ordre: [0]
+  - TauxCommissionCA: [0.]
+  - CODE_OLD: ['']
+  - PrixEtude: [0.]
+
+=== Colonnes numériques ===
+['IDAr_Collection', 'IDArticle', 'IDAr_Couleur', 'IDArFamille', 'Etat', 'IDGamme', 'IDClient', 'TempsClient', 'Prix', 'TauxTVA', 'IdProcess', 'prixMP', 'Valeur', 'PrixFac', 'Cadence', 'IdArticleBase', 'SemiFini', 'PoidsBrut', 'PoidsNet', 'ValeurTissu', 'ValeurFourniture', 'ValeurMP', 'TypeTarif', 'IDArSousFamille', 'IdMeilleurOF', 'IDGrille', 'NomenclatureValide', 'IDSaison', 'NumInterne', 'IDPatronnage', 'IDTypeMatiereBase', 'IDVarianteModele', 'IDGenre', 'IDBroderie', 'IDSerigraphie', 'IDGarniture', 'IDTypeAccessoire', 'IDFournisseur', 'IDTransfert', 'IDCouleurGarniture', 'IDCouleurBroderie', 'IDCouleurSerigraphie', 'PrixEmballage', 'StockMin', 'StockAlerte', 'AppliqueFodec', 'ValeurMPEuro', 'ValeurMPAutre', 'TypeArticleService', 'ValeurMPTunisie', 'ValeurMPEuromed', 'AQL', 'AQLMineur', 'IDNiveauControle', 'AQLCritique', 'IDCategorie', 'IDCategoriereclamation', 'IDCartouche', 'IDArticleParent', 'isParent', 'QteFils', 'NbrPiecesColis', 'NbrColisPalette', 'TempsAtelier', 'TempsFinitions', 'IDTypeMatelassage', 'IDMP', 'IsMP', 'IDDecorArticle', 'IsSemiFini', 'PoidsEmballage', 'TempsUnitaire', 'IDcomplexite', 'TauxSondageQlte', 'IDNorme', 'IDAr_Theme', 'PrixAchat', 'PieceCarton', 'IDPays', 'FraisTransport', 'AutresFrais', 'IDFibreComposition', 'IDArticleEtqEntretien', 'IDUsine', 'IDSupportArticle', 'Ecologique', 'TauxDefectueux', 'Publier', 'IDAr_Looks', 'PrixOutlet', 'Ordre', 'TauxCommissionCA', 'IDPlanComptable', 'PrixEtude']
+
+=== Colonnes catégorielles ===
+['Code', 'Article', 'SaisiPar', 'SaisiLe', 'ModifiePar', 'ModifieLe', 'Image', 'CodeDouane', 'Composition', 'Reference', 'BaseStylisme', 'Observations', 'DateValidationNomenclature', 'NomenclatureValidePar', 'Dimensions', 'ArticleLong', 'Emballage', 'Boutonnage', 'SupportArt', 'ReseauArt', 'ReferenceFssr', 'DDV', 'DateMEP', 'CompositionMatiere', 'Matiere', 'CODE_OLD']
+
+➡ Statistiques descriptives:
+        IDAr_Collection     IDArticle  IDAr_Couleur   IDArFamille  \
+count     23678.000000  23678.000000  23678.000000  23678.000000   
+mean          2.531464  11988.205549    287.594138     13.765098   
+std           4.323667   6987.813721    414.395231     14.273352   
+min           0.000000      2.000000      0.000000     -1.000000   
+25%           0.000000   5951.250000      0.000000      4.000000   
+50%           0.000000  11871.500000    156.000000      6.000000   
+75%           4.000000  18033.750000    275.000000     27.000000   
+max          14.000000  24268.000000   2123.000000     56.000000   
+
+               Etat  IDGamme  IDClient  TempsClient           Prix  \
+count  23678.000000  23678.0   23678.0      23678.0   23678.000000   
+mean       1.009122      0.0       0.0          0.0      64.099978   
+std        0.127687      0.0       0.0          0.0    5388.052017   
+min        0.000000      0.0       0.0          0.0       0.000000   
+25%        1.000000      0.0       0.0          0.0       1.000000   
+50%        1.000000      0.0       0.0          0.0       6.254707   
+75%        1.000000      0.0       0.0          0.0      11.430000   
+max        3.000000      0.0       0.0          0.0  571428.570000   
+
+            TauxTVA  ...  IDSupportArticle  Ecologique  TauxDefectueux  \
+count  23678.000000  ...      23678.000000     23678.0         23678.0   
+mean      -0.112226  ...          0.081468         0.0             0.0   
+std        0.334268  ...          0.504482         0.0             0.0   
+min       -1.000000  ...          0.000000         0.0             0.0   
+25%        0.000000  ...          0.000000         0.0             0.0   
+50%        0.000000  ...          0.000000         0.0             0.0   
+75%        0.000000  ...          0.000000         0.0             0.0   
+max        0.210000  ...          6.000000         0.0             0.0   
+
+       Publier    IDAr_Looks    PrixOutlet    Ordre  TauxCommissionCA  \
+count  23678.0  23678.000000  23678.000000  23678.0           23678.0   
+mean       0.0      0.211758      0.016640      0.0               0.0   
+std        0.0      1.209350      0.570251      0.0               0.0   
+min        0.0      0.000000     -1.000000      0.0               0.0   
+25%        0.0      0.000000      0.000000      0.0               0.0   
+50%        0.0      0.000000      0.000000      0.0               0.0   
+75%        0.0      0.000000      0.000000      0.0               0.0   
+max        0.0      9.000000     20.000000      0.0               0.0   
+
+       IDPlanComptable  PrixEtude  
+count     23678.000000    23678.0  
+mean          4.908818        0.0  
+std          68.792011        0.0  
+min          -1.000000        0.0  
+25%           0.000000        0.0  
+50%           0.000000        0.0  
+75%           0.000000        0.0  
+max        1401.000000        0.0  
+
+[8 rows x 94 columns] 
+
+Analyse de la colonne : IDAr_Collection
+
+Valeurs uniques dans 'IDAr_Collection' : 15
+Valeurs manquantes dans 'IDAr_Collection' : 0
+[ 0  2  1  4  6  3 10  5  7 12  9 11  8 13 14]
+IDAr_Collection
+0     16036
+5      1672
+4      1238
+12     1138
+13     1084
+11      913
+10      581
+1       542
+2       160
+6       137
+9        87
+7        63
+3        23
+14        3
+8         1
+Name: count, dtype: int64
+Analyse de la colonne : IDArticle
+
+Valeurs uniques dans 'IDArticle' : 23678
+Valeurs manquantes dans 'IDArticle' : 0
+Analyse de la colonne : Code
+
+Valeurs uniques dans 'Code' : 20970
+Valeurs manquantes dans 'Code' : 0
+Nombre de lignes avec des chaînes vides ou uniquement des espaces dans 'Code' : 0
+
+---
+
+Analyse de la colonne : Article
+
+Valeurs uniques dans 'Article' : 19151
+Valeurs manquantes dans 'Article' : 0
+Nombre de lignes avec des chaînes vides ou uniquement des espaces dans 'Article' : 173
+
+Exemples de lignes avec des valeurs vides ou seulement des espaces :
+       IDAr_Collection  IDArticle      Code Article  IDAr_Couleur  \
+15399                0      15432  JHNOA9AD                     0   
+15400                0      15433  LHCLC026                     0   
+15401                0      15434   ZNMS083                     0   
+15402                0      15435   ZNMS073                     0   
+15403                0      15436   ZNMS053                     0   
+
+       IDArFamille  IDArSousFamille  IDGrille Reference  IDSaison  ...  \
+15399            0                0         0                   0  ...   
+15400            0                0         0                   0  ...   
+15401            0                0         0                   0  ...   
+15402            0                0         0                   0  ...   
+15403            0                0         0                   0  ...   
+
+       IDAr_Theme  PrixAchat IDPays  ReferenceFssr  DateMEP  IDUsine  \
+15399           0        0.0      0                    None        0   
+15400           0        0.0      0                    None        0   
+15401           0        0.0      0                    None        0   
+15402           0        0.0      0                    None        0   
+15403           0        0.0      0                    None        0   
+
+      CompositionMatiere IDAr_Looks  Matiere IDPlanComptable  
+15399               None          0     None               0  
+15400               None          0     None               0  
+15401               None          0     None               0  
+15402               None          0     None               0  
+15403               None          0     None               0  
+
+[5 rows x 23 columns]
+
+---
+
+Codes des articles avec un 'Article' vide ou espaces :
+           Code Article
+15399  JHNOA9AD        
+15400  LHCLC026        
+15401   ZNMS083        
+15402   ZNMS073        
+15403   ZNMS053        
+...         ...     ...
+15571       174        
+15572      G0B4        
+15573      G0B5        
+15574      AABN        
+15575      G0CB        
+
+[173 rows x 2 columns]
+Liste des codes des articles avec 'Article' vide ou espaces :
+['JHNOA9AD', 'LHCLC026', 'ZNMS083', 'ZNMS073', 'ZNMS053', 'ZNMS052', 'ZNMS051', 'ZNMS085', 'ZNMS077', 'H20DONGEN', 'H20DONGEN2', 'H20DONGEN1', 'E21DONGEN', 'E21DONGEN1', 'E20DONGEN', 'E20DONGEN4', 'E20DONGEN3', 'E20DONGEN2', 'E20DONGEN1', 'MENZDEF', 'NHNXJ12A', 'NHNU150', 'NHNU147', 'NHNU145', 'NHNU142', 'ZNMS079', 'ZNMS078', 'TCLC054RR', 'MECLC013', 'MECLC008', 'ZNMO053', 'ZNMOBUSTORB', 'KENZDEF', 'LHNZDEF', 'ZNMCK020', 'ZNMCK019', 'ZNMS049', 'ZNMO1200', 'ZNMCK016', 'ZNMCK002', 'ZNMCK001', 'ZNMS084', 'ZNMS048', 'ZNMCK003', 'GHNZREMH21', 'GHNZREME22', 'THNB1', 'ZNMOSTELEPRI', 'ZNMOPINCEP', 'ZNMOCADRE19', 'ZNMO616', 'ZNMO488', 'ZNMO311', 'ZNMO310', 'ZNMO309', 'ZNMOBUSTORA', 'MECNGEN', 'ZNMOHOUSSE', 'ZNMOLBOX150', 'ZNMOLBOX100', 'ZNMS057', 'ZNMOLBOX125', 'ZNMOJWL4W', 'ZNMOJWL4P', 'ZNMOBGS2W', 'ZNMOBGS2P', 'ZNMOBGS2B', 'ZNMOJWL4B', 'ZNMOBGL1P', 'H21DONGEN', 'H20DONGEN3', 'E22DONGEN', 'E21DONGEN2', 'MECUC010', 'H22DONGEN1', 'H21DONGEN1', 'H20DONGEN4', 'H19DONGEN5', 'E23DONGEN1', 'E22DONGEN1', 'E21DONGEN3', 'E20DONGEN5', 'E19DONGEN3', 'ZNMS067', 'ZNMS066', 'ZNMS041', 'HENW6', 'ZNFIMFD1', 'ZNFIMFD2', 'ZNFIMFD3', 'ZNFIMFD5', 'ZNFIMFD6', 'ZNFIMFIFC', 'ZNFIMFKDO', 'ZNFIMFRA', 'ZNFIMFRET', 'ZNFIMFRTG', 'ZNFIMFS1', 'ZNFIMFXB', 'ZNFIMFXY', 'ZNFIMFZZ', 'ZNMAB001', '1248', '601', 'AAMH', '462', 'G0C6', 'G0CC', 'G06R', '567', 'G08P', 'G02J', '625', '195', 'AAAN', 'G08X', '76', '83', 'G0CF', '514', 'G063', 'G01D', 'G0GS', 'AAPQ', 'G0HC', 'G0DS', '129', 'G0BK', 'G0BQ', '186', 'G0D2', 'G0EN', 'G0F0', 'G0D1', 'G03I', 'G0FD', 'G0CN', 'G0AL', 'G0BP', '333', 'G0CE', 'G0G1', 'G0FN', 'G0CV', 'G0G0', 'G073', '282', 'G08I', 'G0HA', 'G0HX', 'G034', 'G0HJ', 'G08W', 'AANN', 'G0BM', 'Z920', 'Z267', '459', 'G0GP', '215', 'G04I', 'G0GL', 'G0GO', 'G062', 'G0GI', 'G0GJ', 'G0H0', 'G0HB', '174', 'G0B4', 'G0B5', 'AABN', 'G0CB']
+Liste des articles correspondants à chaque code dans la liste des codes vides :
+          Code Article
+15505     1248        
+15529      129        
+15571      174        
+15532      186        
+15516      195        
+...        ...     ...
+15425  ZNMS078        
+15424  ZNMS079        
+15401  ZNMS083        
+15440  ZNMS084        
+15406  ZNMS085        
+
+[173 rows x 2 columns]
+Nombre d'articles après remplissage des vides : 0
+Analyse de la colonne : IDAr_Couleur
+
+Valeurs uniques dans 'IDAr_Couleur' : 1632
+Valeurs manquantes dans 'IDAr_Couleur' : 0
+Analyse de la colonne : IDArfamille
+
+- Valeurs uniques : [35  0  2  4 -1 39  3  5  6  8  9 10 42 47 37 36  7 31  1 33 32 28 27 25
+ 38 34 26 41 18 40 45 46 44 43 48 49 51 52 54 23 56]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+- Valeurs uniques : [311   0 191  -1 211   7 217 216 219 218 215 192 290 201 208 296 223 288
+ 197 280 251 244 190 221 212 198 199 202 193   1 194 195 196 200 203 204
+ 205 206 207 282 210 213 214 220 222 224 225 226 227 228 229 230 231 232
+ 233 234 235 236 237 238 239 240 241   6   4 246   9 250 252 253   5 255
+   8 257 258 259 260 261 262 263 264 265 266 209 267 268 269 270 271 272
+ 273 274 275 276 277 278 279 281 287 289 291 304 297 300 301 294 299 306
+ 245 303 309 298 312 314 307 321 319 322 323 325 331 332 333 329 335 336]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+Analyse de la colonne 'IDGrille' :
+- Valeurs uniques : [ 1  0  2  4  3  6  7  5  8 10 11]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+Analyse de la colonne 'Reference' :
+- Valeurs uniques : ['42624_24K' '' 'LOUISON C1' ... 'CENC297 ' 'CENC297  ' 'CENC300']
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 16166
+
+Analyse de la colonne 'IDSaison' :
+- Valeurs uniques : [ 4  0  1  3  2 28 11 12 13 14 15 16 17 18  5 19 20 21 22 23 24 25 26 27
+ 29 30 31 32 33 34  8  6]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'NumInterne' :
+- Valeurs uniques : [145   1  11  12  10   2   3   4   6   7   8   9  13  14  15  16  17  18
+  19  20  21  22  23  24  25  26  27  28  29  30  31  32  33  44  34  45
+  46  35  47  48  37  49  38  50  51  39  40  52 139  41  42   5  53  43
+  54  55  56  57 141 142 143  58  59  60  61  62  63  64 144  36 101  83
+  65  66  67  68  69  70  71  73  74  75  78  79  80  82  84  85  86  88
+  89  90  91  92  93  94  95  96  97  98  72  76  77  87   0 129  81 102
+ 105 106 108 109 110 111 112 113 114 115 116 117  99 119 100 120 121 122
+ 123 126 127 128 130 103 132 133 134 135 136 104 140 137 138 107 118 124
+ 125 161 205 131 224 223 225 284 237 270 218 193 187 186 188 279 146 147
+ 148 149 150 151 152 153 154 155 156 157 158 159 160 162 163 164 165 166
+ 167 168 169 171 172 173 174 175 176 177 178 179 180 170 181 183 182 185
+ 184 189 190 191 192 280 194 195 196 197 198 199 200 201 202 203 204 206
+ 207 208 209 261 226 210 211 212 213 246 214 215 216 217 243 245 247 250
+ 221 222 228 229 230 231 232 233 234 235 251 252 239 240 219 241 220 242
+ 244 248 249 262 253 254 255 256 257 258 259 260 263 264 227 265 266 267
+ 268 269 271 272 273 274 275 276 236 238 277 278 281 282 283 285 286 287
+ 291 288 289 290 292 293 294 295 297 298 299 300]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'IDFournisseur' :
+- Valeurs uniques : [289   0 213 281 278  -1  48 285 283  25  64 286 282 279 440 107  32 284
+ 288 311 310 328 384 522 523 360 676 717 709 714 716 715 254  98]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'ArticleLong' :
+- Valeurs uniques : [None 'ESHONIE SH1B' 'EDORI SH1' ... 'EBBY J1 BLEU MOYEN'
+ 'ROBE CET DOUBLE MARINE ' 'MELY T1 BLANC']
+- Nombre de valeurs manquantes (NaN) : 9091
+- Nombre de chaînes vides : 111
+
+Analyse de la colonne 'IDAr_Theme' :
+- Valeurs uniques : [ 0  4 60 58 47 24 -1 26 27  9 28 67 25 29 30 31 44  3 45 53 71 66 52 57
+ 51 46 48 49 50 54 62 61 63 56 64 59  1 72 74 69 65 73 70 68]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'PrixAchat' :
+- Valeurs uniques : [18.5    0.     7.182 ... 26.43  23.4   57.5  ]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'IDPays' :
+- Valeurs uniques : [171   0 172  18  -1   1 103 107  28  99  35 165 176  13 102  29 177 128
+ 174  27 173  49 152 108   2 207 201]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'ReferenceFssr' :
+- Valeurs uniques : ['' '9063' '9092' '9117' '8752' 'SALY J2 NOIR' 'QSP-B707068-C-80'
+ 'QSP-B752010M' 'QSP-B761032M' 'QSP-B760998' 'QSP-B752120M' 'QSP-B760794'
+ 'QSP-B707191M' 'QSP-B706887' '24194' '70293' 'VEST-NAF NAF' 'EDISY'
+ 'SUZZY-CARDI' 'CENC059' '508' '503' '120' '112' '108' '700' '804' '805'
+ '903' '211' '707' '618' '708' '840' '905' 'CIZGILI DALGIC ' 'BEGUM' '229'
+ '226' '421' '156' '155' '207' '300' '543' '550' '012' '621' 'BR-37-112'
+ '541' '124' '210' '530' '206' 'QSP-5240807' 'QSP-7240901Z-B'
+ 'QSP-2240905' 'CENXU003' 'QSP-1240904' 'QSP-6240922' 'QSP-6240950'
+ 'P24-228' 'P24-226' 'P24-422' '348' '464' '383' '007' '511' 'UST-352'
+ 'UST-290' '470' '717' 'P24-840' '839' '841' '718' '23786V39 NAF'
+ '3116532' 'P24-108' '23360V39NAF' 'PE24-67' 'PE24-83' 'STRIPE TEE'
+ 'NUR-31' '43264V39 NAF' 'ATLETLI TÜL GÖNLERK STN139KGO1430' 'PE24-62'
+ '83215BSNAF' 'UST-394' 'PILELI KREP PANT STN139KPA975' 'FILO T1'
+ '43272VMCNAF' '53815V47NAF' '43331MCNAF' '402' '43295VMCD330NAF'
+ '23589VMCNAF' '23600LVNAF' '7353LVNAF'
+ 'BALON KOL DESENLI BLUZ STN139KBL1531'
+ 'KLASIK SATEN GÖMLEK STN139KGO1404'
+ 'KOLSUZ REGLAN KESIM BLUZ STN139KBL1148' '23360V39SP12NAF' 'BR-61-120 '
+ 'ART. WS-06' '23582LVNAF' '24199' 'PE24-25' 'PE24-103' 'WS21-139'
+ 'PE24-102' '23626V39NAF' 'BR-53-120' 'BR-63-68' '2345-BIS' 'WS23-37BIS'
+ 'WF24-301' '24157' '1486V39SP12NAF' '5366V39SP12NAF' 'ART. WS23-145'
+ 'ART. WS23-06' 'NZL.24.036' '24010' 'NUR 74' '23578V39NAF' 'UST-414'
+ 'EMB CROP JACKET ' 'FLORE T1'
+ 'VARAK DESENLI SATEN KREP PANT STN139KPA1406'
+ 'BAGLAMALI KREP CEKET STN139KCE1398' 'BR-55-97' 'UST-449' 'PE24-100'
+ 'PE24-50' '111' '122' '2440V39NAF' '302328' '82192BSNAF' '43331MCD421NAF'
+ '43356VMCNAF' '63117V47NAF' '1003965' '811 MODEL' '149 MODEL' '421 MODEL'
+ 'ETK-067' 'UST-456' 'TRÇKOT-07' 'PNT-145' 'TRKOT 07' 'ELB-193' 'UST-486'
+ 'ETK-085' 'ÜST-521' 'HKNW-NF-0003' '6A9256-24' 'HKNW-NF-0004'
+ 'HKNW-NF-0001' 'HKNW-NF-0002' '6H9961-1' '6Z9970-5' '6Z9789-5' '0064'
+ '5102' '2003' '058' '5109' '071' '5106' '5007' '5101' '5110' 'ELB-304']
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 34626
+
+Analyse de la colonne 'DateMEP' :
+- Valeurs uniques : [datetime.date(2024, 10, 4) None datetime.date(2023, 11, 11)
+ datetime.date(2024, 3, 15) datetime.date(2024, 5, 31)
+ datetime.date(2024, 5, 24) datetime.date(2024, 2, 29)
+ datetime.date(2024, 2, 26) datetime.date(2025, 4, 15)
+ datetime.date(2024, 8, 23) datetime.date(2022, 11, 8)
+ datetime.date(2024, 10, 25) datetime.date(2024, 8, 2)
+ datetime.date(2024, 8, 16) datetime.date(2024, 5, 3)
+ datetime.date(2025, 2, 28) datetime.date(2024, 8, 30)
+ datetime.date(2025, 2, 21) datetime.date(2024, 9, 13)
+ datetime.date(2024, 7, 12) datetime.date(2024, 11, 8)
+ datetime.date(2024, 11, 1) datetime.date(2024, 9, 1)
+ datetime.date(2024, 8, 1) datetime.date(2024, 1, 1)
+ datetime.date(2024, 5, 10) datetime.date(2024, 6, 28)
+ datetime.date(2024, 4, 12) datetime.date(2024, 6, 14)
+ datetime.date(2024, 11, 22) datetime.date(2024, 11, 15)
+ datetime.date(2024, 4, 26) datetime.date(2024, 7, 5)
+ datetime.date(2024, 5, 17) datetime.date(2024, 11, 29)
+ datetime.date(2025, 3, 7) datetime.date(2024, 4, 5)
+ datetime.date(2024, 10, 15) datetime.date(2024, 10, 1)
+ datetime.date(2024, 9, 20) datetime.date(2024, 9, 6)
+ datetime.date(2024, 9, 15) datetime.date(2024, 8, 9)
+ datetime.date(2024, 8, 15) datetime.date(2024, 10, 11)
+ datetime.date(2024, 9, 27) datetime.date(2024, 12, 27)
+ datetime.date(2024, 10, 18) datetime.date(2024, 4, 15)
+ datetime.date(2024, 6, 21) datetime.date(2024, 4, 1)
+ datetime.date(2024, 4, 19) datetime.date(2024, 7, 19)
+ datetime.date(2024, 5, 1) datetime.date(2025, 11, 1)
+ datetime.date(2024, 3, 29) datetime.date(2024, 5, 6)
+ datetime.date(2024, 6, 24) datetime.date(2024, 12, 6)
+ datetime.date(2024, 6, 7) datetime.date(2025, 1, 17)
+ datetime.date(2024, 7, 26) datetime.date(2024, 4, 20)
+ datetime.date(2025, 1, 3) datetime.date(2025, 1, 10)
+ datetime.date(2024, 12, 15) datetime.date(2025, 2, 15)
+ datetime.date(2025, 1, 31) datetime.date(2025, 1, 24)
+ datetime.date(2025, 2, 14) datetime.date(2025, 2, 7)
+ datetime.date(2025, 3, 14) datetime.date(2024, 9, 4)
+ datetime.date(2024, 10, 26) datetime.date(2025, 1, 11)
+ datetime.date(2025, 4, 1) datetime.date(2024, 12, 23)
+ datetime.date(2025, 1, 15) datetime.date(2025, 3, 1)
+ datetime.date(2025, 3, 21) datetime.date(2024, 11, 2)
+ datetime.date(2024, 11, 9) datetime.date(2025, 4, 24)
+ datetime.date(2024, 12, 5) datetime.date(2025, 2, 1)
+ datetime.date(2025, 4, 25) datetime.date(2025, 4, 18)
+ datetime.date(2025, 5, 1) datetime.date(2025, 4, 4)
+ datetime.date(2025, 3, 15) datetime.date(2025, 4, 9)
+ datetime.date(2025, 5, 2) datetime.date(2025, 1, 1)
+ datetime.date(2025, 3, 28) datetime.date(2024, 12, 20)
+ datetime.date(2024, 12, 4) datetime.date(2025, 9, 15)
+ datetime.date(2025, 10, 15) datetime.date(2020, 4, 15)
+ datetime.date(2025, 10, 1) datetime.date(2025, 8, 15)
+ datetime.date(2025, 3, 8) datetime.date(2025, 7, 15)
+ datetime.date(2025, 1, 4) datetime.date(2024, 12, 28)
+ datetime.date(2025, 1, 25) datetime.date(2025, 2, 22)
+ datetime.date(2025, 3, 5) datetime.date(2025, 4, 11)
+ datetime.date(2025, 4, 2) datetime.date(2025, 5, 6)
+ datetime.date(2025, 9, 1) datetime.date(2025, 7, 1)
+ datetime.date(2025, 8, 1) datetime.date(2025, 4, 3)
+ datetime.date(2025, 4, 29) datetime.date(2025, 6, 1)
+ datetime.date(2025, 10, 16) datetime.date(2025, 5, 9)
+ datetime.date(2025, 5, 5) datetime.date(2025, 5, 15)
+ datetime.date(2025, 5, 14) datetime.date(2025, 2, 24)
+ datetime.date(2025, 3, 20) datetime.date(2025, 12, 1)
+ datetime.date(2025, 11, 15) datetime.date(2025, 12, 11)
+ datetime.date(2025, 4, 30) datetime.date(2025, 4, 14)
+ datetime.date(2025, 5, 12)]
+- Nombre de valeurs manquantes (NaN) : 21050
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'IDUsine' :
+- Valeurs uniques : [180   0  97  59  11 130  98 122   5 131 125 123 128  35 149 184 137  41
+   2 150 144 136 134 139 133 158 174 162 141 202 146 145 147 148 152 175
+ 156 160 172 171 173 177 179 182 181 207 208 192 185 212 189 191 190 206
+ 220 203 186 209 210 183 211 213 214 221 222 224 225]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'CompositionMatiere' :
+- Valeurs uniques : [None '48.25% Acier  59.75% Acrylique  ' ''
+ '-0.95% POLYESTER  -0.05% ELASTHANNE  '
+ '70% Polyester  29.1% Viscose  0.9% Elasthanne  ' '100% Polyester  '
+ '94% Viscose  6% Elasthanne  '
+ '45.5% Coton  24.5% Polyester  -1% Polyamide  '
+ '70% Coton  30% Polyester  ' '68.5% Polyester  31.5% Fibre métallisée  '
+ '97% Viscose  3% Elasthanne  ' '60% Polyester  40% Viscose  '
+ '100% Coton  ' '70% Polyester  30% Polyamide  '
+ '-0.7% Polyester  -0.25% Viscose  -0.05% Elasthanne  '
+ '68% Viscose  27% Polyamide  5% Elasthanne  '
+ '-0.95% Polyester  -0.05% Elasthanne  '
+ '74.8% Polyester  21.7% Viscose  3.5% Elasthanne  '
+ '69.3% Polyester  0.7% Fibre métallisée  30% Viscose  '
+ '72% Viscose  27% Polyester  1% Elasthanne  '
+ '74.8% POLYESTER  21.7% VISCOSE  3.5% ELASTHANNE  '
+ '88% POLYESTER  11.4% VISCOSE  0.6% ELASTHANNE  '
+ '60% POLYESTER  38% VISCOSE  2% ELASTHANNE  '
+ '19.6% Viscose  76.9% Polyester  3.5% Elasthanne  '
+ '3.5% Elasthanne  19.6% Viscose  76.9% Polyester  '
+ '70% Polyamide  30% Polyester  '
+ '68% VISCOSE  27% POLYAMIDE  5% ELASTHANNE  -1% ACÉTATE  '
+ '50% Polyester  48.5% Viscose  1.5% Elasthanne  '
+ '70% Polyester  30% Viscose  ' '100% POLYESTER  '
+ '97% Coton  3% Elasthanne  ' '65% Coton  35% Fibre métallisée  '
+ '-0.5% Lyocell  -0.33% Coton  -0.15% Polyester  -0.02% Elasthanne  '
+ '50% Lyocell  33% Coton  2% Elasthanne  15% Polyester  '
+ '-0.9% POLYAMIDE  -0.1% ELASTHANNE  ' '100% Polyamide  -1% Polyester  '
+ '92% Viscose  8% Polyester  ' '100% Viscose  '
+ '60% Polyester  40% Coton  ' '70% Polyester  30% Acétate  '
+ '80% Polyester  20% Viscose  ' '95% Viscose  5% Elasthanne  '
+ '-0.98% Coton  -0.02% Elasthanne  '
+ '100% POLYESTER  100% POLYURÉTHANE  100% VISCOSE  '
+ '57% Acrylique  15% Polyester  12% Polyamide  10% Laine  3% Elasthanne  3% Autres fibres  '
+ '-0.99% Polyester  -0.01% Elasthanne  '
+ '-0.02% Elasthanne  -0.98% Coton  ' '97% Polyester  3% Elasthanne  '
+ '95% Polyester  5% Elasthanne  ' '-0.1% Polyester  -1% Viscose  '
+ '-1% Viscose  -1% Polyester  ' '60% POLYESTER  40% VISCOSE  '
+ '68% VISCOSE  27% POLYAMIDE  5% ELASTHANNE  '
+ '60% Polyester  38% Viscose  2% Elasthanne  '
+ '83% VISCOSE  17% POLYAMIDE  '
+ '68% Viscose  27% POLYAMIDE  5% ELASTHANNE  '
+ '85% Viscose  15% Polyamide  ' '70% Polyester  '
+ '78.4% Coton  1.6% Elasthanne  20% Viscose  '
+ '50% Polyester  50% Polyuréthane  ' '90% Viscose  10% Polyester  '
+ '83% Viscose  17% Polyamide  ' '75.5% Coton  24.5% Polyester  '
+ '-0.03% Elasthanne  -0.52% Coton  -0.45% Polyester  '
+ '100% Polyester  100% Viscose  ' '70% Polyester  30% Coton  '
+ '-1% COTON  ' ' ' '88.1% Viscose  11.9% Polyamide  '
+ '65.1% Polyester  4.9% Fibre métallisée  30% Viscose  '
+ '67% Polyester  33% Viscose  ' '70% Coton  30% Viscose  '
+ '100% Polyester  100% Polyuréthane  ' '99% Coton  1% Elasthanne  '
+ '79% Polyester  16% Viscose  5% Elasthanne  '
+ '70% Coton  28% Polyester  2% Elasthanne  '
+ '67% Coton  30% Polyester  3% Elasthanne  '
+ '76% Coton  21% Polyester  3% Elasthanne  '
+ '3% Elasthanne  97% Polyester  '
+ '4% Elasthanne  80% Polyester  16% Viscose  '
+ '78% Coton  21% Polyester  1% Elasthanne  '
+ '2% Elasthanne  60% Polyester  38% Viscose  '
+ '10% Polyester  90% Viscose  ' '98% Coton  2% Elasthanne  '
+ '77% Viscose  23% Polyester  ' '49% Polyester  21% Coton  30% Viscose  '
+ '24.5% Polyester  75.5% Coton  ' '70% Polyamide  30% Viscose  '
+ '95% POLYESTER  5% ELASTHANNE  '
+ '68.6% Coton  1.4% Elasthanne  20% Viscose  10% Polyester  '
+ '97% COTON  3% ELASTHANNE  ' '98.6% Coton  1.4% Elasthanne  '
+ '67.9% Coton  2.1% Elasthanne  30% Viscose  '
+ '50% Polyester  19.6% Coton  0.4% Elasthanne  30% Viscose  '
+ '48.5% Polyester  3.5% Elasthanne  48% Viscose  '
+ '-1% Polyester  -0.97% Viscose  -0.03% Elasthanne  '
+ '80% Polyester  15% Viscose  5% Elasthanne  ' '100% COTON  '
+ '68% Acrylique  20% Autres fibres  12% Polyamide  '
+ '45% Coton  45% Acrylique  10% Fibre métallisée  '
+ '90% Polyester  10% Polyamide  ' '50% Coton  50% Acrylique  '
+ '67.9% Polyester  2.1% Elasthanne  30% Acétate  '
+ '38% Coton  33% Polyester  20% Acrylique  9% Viscose  '
+ '74% POLYESTER  20% VISCOSE  6% ELASTHANNE  '
+ '70% Polyester  25% Viscose  5% Elasthanne  '
+ '72% Polyester  23% Viscose  5% Elasthanne  '
+ '26.6% Coton  53.1% Polyester  14% Acrylique  6.3% Viscose  '
+ '-0.38% Coton  -0.32% Polyester  -0.2% Acrylique  -0.09% Viscose  -0.01% Elasthanne  '
+ '35% Laine  35% Polyester  30% Viscose  '
+ '99% VISCOSE  1% FIBRE MÉTALLISÉE  '
+ '-0.33% Coton  -1.32% Polyester  -0.2% Acrylique  -0.09% Viscose  -0.01% Elasthanne  '
+ '68.6% POLYESTER  1.4% FIBRE MÉTALLISÉE  30% VISCOSE  '
+ '64% POLYESTER  31% VISCOSE  5% ELASTHANNE  '
+ '100% POLYESTER  100% VISCOSE  ' '80% Polyester  20% Polyamide  '
+ '-0.79% Polyester  -0.1% Fibre métallisée  -0.07% Viscose  -0.04% Elasthanne  '
+ '81% POLYESTER  4% VISCOSE  4% ELASTHANNE  '
+ '181% POLYESTER  15% VISCOSE  4% ELASTHANNE  '
+ '38% Viscose  60% Polyester  2% Elasthanne  '
+ '70% POLYESTER  -1% VISCOSE  ' '90% Polyester  10% Elasthanne  '
+ '88% Polyester  10% Polyamide  2% Elasthanne  '
+ '0% Polyester  0% Viscose  '
+ '74% Polyester  22% Viscose  4% Elasthanne  '
+ '85% POLYAMIDE  10% FIBRE MÉTALLISÉE  5% ELASTHANNE  ' '15% Viscose  '
+ '100% POLYESTER  97% VISCOSE  3% ELASTHANNE  '
+ '65% POLYESTER  33% VISCOSE  2% ELASTHANNE  ' '100% VISCOSE  '
+ '7% Polyamide  58% Polyester  35% Laine  '
+ '35% Laine  58% Polyester  7% Polyamide  '
+ '65% Laine  28% Polyester  7% Polyamide  ' '0% Polyester  0% Polyamide  '
+ '0% Polyester  ' '58% Polyester  35% Laine  7% Polyamide  '
+ '80% Viscose  15% Polyester  15% Elasthanne  '
+ '50% POLYESTER  48.5% VISCOSE  1.5% ELASTHANNE  '
+ '90% Polyamide  10% Elasthanne  '
+ '42% Polyester  26.6% Viscose  1.4% Elasthanne  30% Acétate  '
+ '-1% Viscose  ' '100% POLYESTER  -1% VISCOSE  '
+ '20% VISCOSE  6% ELASTHANNE  73% POLYESTER  '
+ '45.5% Coton  22.4% Polyester  2.1% Autres fibres  30% Acétate  '
+ '82% Polyester  15% Viscose  3% Elasthanne  '
+ '1.4% Elasthanne  61.6% Polyester  7% Polyamide  30% Viscose  '
+ '70% POLYESTER  30% VISCOSE  '
+ '82% POLYESTER  15% VISCOSE  3% ELASTHANNE  '
+ '99% Polyester  1% Fibre métallisée  100% Viscose  '
+ '51% Polyester  49% Polyuréthane  '
+ '66% Polyester  2% Viscose  2% Elasthanne  '
+ '68.6% Polyester  1.4% Fibre métallisée  30% Viscose  '
+ '66.5% Polyester  3.5% Elasthanne  30% Viscose  '
+ '51.8% Polyester  16.1% Viscose  2.1% Elasthanne  30% Acétate  '
+ '74% Polyester  23% Viscose  3% Elasthanne  '
+ '44.8% Viscose  23.1% Polyester  1.4% Elasthanne  0.7% Polyamide  30% Acétate  '
+ '70% Coton  23% Polyester  7% Acrylique  '
+ '67.2% Viscose  2.8% Elasthanne  30% Polyester  '
+ '0% Coton  0% Polyester  0% Elasthanne  '
+ '78% Coton  20% Polyester  2% Elasthanne  '
+ '85% Polyester  15% Fibre métallisée  5% Elasthanne  '
+ '10.5% Viscose  56% Polyester  3.5% Elasthanne  30% Polyamide  '
+ '64% Polyester  2% Elasthanne  1% Polyamide  33% Viscose  '
+ '2.1% Autres fibres  22.4% Polyester  45.5% Coton  30% Viscose  '
+ '45.5% Coton  22.4% Polyester  2.1% Autres fibres  30% Viscose  '
+ '74% Polyester  20% Viscose  6% Elasthanne  ' '100% Polyamide  '
+ '28% Coton  28% Polyester  14% Acrylique  30% Acétate  '
+ '98% Polyester  2% Elasthanne  '
+ '92.2% POLYESTER  6% VISCOSE  1.8% ELASTHANNE  '
+ '81.8% POLYESTER  4.2% ELASTHANNE  14% VISCOSE  '
+ '2.8% Elasthanne  58.8% Polyester  8.4% Laine  30% Acétate  '
+ '75% Coton  25% Viscose  '
+ '54.6% Polyester  13.3% Coton  1.4% Fibre métallisée  0.7% Elasthanne  30% Viscose  '
+ '58.2% POLYESTER  1.8% ELASTHANNE  40% VISCOSE  '
+ '55% Polyester  45% Fibre métallisée  ' '-0.64% Polyester  '
+ '60% Polyester  ' '30.6% Polyamide  29.4% Polyester  40% Viscose  '
+ '95% Polyamide  5% Fibre métallisée  '
+ '96.5% Polyester  3.5% Elasthanne  '
+ '27.3% Acrylique  48.9% Polyester  18.9% Coton  4.9% Viscose  '
+ '60% Polyester  36% Viscose  4% Elasthanne  '
+ '30% Polyester  70% Viscose  '
+ '60.35% Viscose  24.65% Polyamide  15% Polyester  '
+ '78% Viscose  20% Lin  2% Polyester  '
+ '0% Elasthanne  0% Polyester  0% Coton  '
+ '26.6% Viscose  72% Polyester  1.4% Elasthanne  '
+ '68.6% Coton  1.4% Elasthanne  30% Viscose  '
+ '61.6% Polyester  7% Polyamide  1.4% Elasthanne  30% Acétate  '
+ '98% Coton  2% Elasthanne  100% Viscose  '
+ '84.6% Polyester  13.3% Coton  1.4% Fibre métallisée  0.7% Elasthanne  '
+ '129.7% Viscose  20.3% Polyamide  ' '-0.95% Polyester  -0.05% Viscose  '
+ '33.6% Laine  40% Polyester  17.6% Acrylique  4.8% Polyamide  '
+ '89% Viscose  11% Polyamide  '
+ '0% Polyamide  0% Fibre métallisée  0% Elasthanne  '
+ '66.5% Polyester  4.4% Elasthanne  29.1% Viscose  '
+ '70% Polyester  30% Polyuréthane  '
+ '59% Coton  34% Polyester  7% Polyamide  '
+ '64% Polyester  31% Viscose  5% Elasthanne  '
+ '63% Viscose  4.5% Elasthanne  32.5% Polyester  '
+ '68.6% Polyester  1.4% Elasthanne  30% Acétate  '
+ '67.9% Coton  2.1% Elasthanne  30% Acétate  '
+ '58.2% Coton  1.8% Elasthanne  40% Acétate  '
+ '60% Polyester  10% Polyuréthane  30% Acétate  '
+ '80% Polyester  20% Fibre métallisée  '
+ '41.3% Coton  23.8% Polyester  4.9% Polyamide  30% Viscose  '
+ '64% Polyester  33% Viscose  3% Elasthanne  '
+ '65% Polyester  33% Viscose  2% Elasthanne  '
+ '80% Coton  18% Polyester  2% Elasthanne  '
+ '50% Polyester  50% Viscose  '
+ '65% Polyamide  30% Fibre métallisée  5% Elasthanne  '
+ '65% Coton  35% Polyester  ' '0% Coton  0% Polyester  '
+ '48.5% Polyester  31.5% Fibre métallisée  '
+ '70% Polyester  40% Viscose  '
+ '56% Polyester  10.5% Viscose  3.5% Elasthanne  30% Polyamide  '
+ '50.4% Coton  8.4% Polyester  6.3% Laine  2.8% Alpaga  2.1% Autres fibres  30% Acétate  '
+ '52.5% Polyester  14% Viscose  3.5% Elasthanne  30% Acétate  '
+ '39.2% Polyester  21% Viscose  7% Fibre métallisée  2.8% Elasthanne  30% Acétate  '
+ '44.8% Polyester  21.7% Viscose  3.5% Elasthanne  30% Acétate  '
+ '37.8% Polyester  23.1% Viscose  2.1% Elasthanne  30% Acétate  '
+ '45.5% Polyester  23.1% Viscose  1.4% Elasthanne  30% Acétate  '
+ '41.3% Coton  53.8% Polyester  4.9% Polyamide  '
+ '69.3% Polyester  1.6% Elasthanne  29.1% Viscose  '
+ '58% Polyester  42% Coton  '
+ '54% Polyester  44.2% Viscose  1.8% Elasthanne  '
+ '82% Coton  15% Lin  2% Polyamide  1% Elasthanne  '
+ '50.4% Coton  18.9% Lin  0.7% Fibre métallisée  30% Acétate  '
+ '100% Lyocell  ' '70% Polyester  29.4% Coton  0.6% Elasthanne  '
+ '100% Coton  100% Viscose  ' '74.7% Viscose  25.3% Polyamide  '
+ '98.6% Polyester  1.4% Elasthanne  '
+ '58% Acrylique  20% Mohair  12% Polyamide  10% Autres fibres  '
+ '63% Lyocell  7% Polyester  30% Acétate  '
+ '70% Viscose  25% Polyester  5% Elasthanne  '
+ '25% Polyester  70% Viscose  5% Elasthanne  '
+ '100% Polyester  98% Coton  2% Elasthanne  '
+ '28% Coton  28% Polyester  14% Acrylique  30% Viscose  '
+ '65% Polyester  30% Fibre métallisée  5% Elasthanne  '
+ '3% Elasthanne  97% Viscose  '
+ '72.8% Viscose  17.6% Polyamide  9.6% Lin  '
+ '64% Polyester  32% Viscose  4% Elasthanne  '
+ '1% Elasthanne  99% Polyester  ' '90% Polyester  10% Viscose  '
+ '72% Polyester  28% Fibre métallisée  '
+ '28% Fibre métallisée  72% Polyester  '
+ '26% Polyester  74% Polyacrilique  '
+ '-0.74% Polyacrilique  -0.26% Polyester  '
+ '95% Acrylique  5% Fibre métallisée  '
+ '40% Coton  40% Acrylique  4% Fibre métallisée  16% Viscose  '
+ '59.4% Polyester  0.6% Fibre métallisée  40% Viscose  ' '200% Coton  '
+ '60% Polyamide  40% Viscose  '
+ '79.6% Viscose  13.2% Polyamide  7.2% Lin  '
+ '47.6% Viscose  18.9% Polyamide  3.5% Elasthanne  30% Acétate  '
+ '75% Polyester  20% Viscose  5% Elasthanne  '
+ '20% Viscose  75% Polyester  5% Elasthanne  '
+ '5% Elasthanne  75% Polyester  20% Viscose  '
+ '50% Polyester  20% Polyamide  30% Viscose  '
+ "70% CUIR-D'AGNEAU  20% Coton  10% Polyester  "
+ '50% Acrylique  50% Coton  ' '92% Coton  8% Elasthanne  '
+ '7% Polyamide  65% Laine  28% Polyester  '
+ '93% Polyester  5% Elasthanne  2% Fibre métallisée  '
+ '52% Coton  45% Polyester  3% Elasthanne  '
+ '100% Polyester  0% Viscose  '
+ '64% Polyester  34% Viscose  2% Elasthanne  '
+ '44.8% Polyester  23.8% Viscose  1.4% Elasthanne  30% Acétate  '
+ '80% Polyester  16% Viscose  4% Elasthanne  '
+ '1% Elasthanne  44% Polyester  55% Lyocell  '
+ '55% Lyocell  44% Polyester  1% Elasthanne  '
+ '71% Polyester  22% Viscose  7% Elasthanne  '
+ '70% Polyester  28.8% Viscose  1.2% Elasthanne  '
+ '60% Polyester  38.4% Viscose  1.6% Elasthanne  '
+ '80% Polyester  12% Viscose  '
+ '58.2% Coton  1.8% Elasthanne  0% Polyester  ' '0% Viscose  '
+ '82% Coton  16% Polyester  2% Elasthanne  '
+ '70% Polyester  1.2% Elasthanne  28.8% Viscose  ' '8% Acrylique  '
+ '73% Polyester  ' '45% Coton  45% Acrylique  10% Polyamide  '
+ '30% Acétate  51.8% Polyester  16.1% Viscose  2.1% Elasthanne  '
+ '79.7% Viscose  20.3% Polyamide  '
+ '68.6% Polyester  1.4% Elasthanne  30% Viscose  '
+ '26.6% Coton  26.6% Acrylique  16.1% Polyester  0.7% Fibre métallisée  30% Acétate  '
+ '70% Acétate  22.2% Polyester  6.9% Viscose  0.9% Elasthanne  '
+ '45.5% Coton  12.6% Polyester  7.7% Laine  2.1% Alpaga  2.1% Elasthanne  30% Acétate  '
+ '49% Laine  40.5% Polyester  7% Polyamide  3.5% Autres fibres  '
+ '0% Viscose  0% Polyamide  ' '8.3% Viscose  1.7% Polyamide  '
+ '64% Polyester  33% Viscose  1% Polyamide  2% Elasthanne  '
+ '85.5% Polyester  4.5% Elasthanne  10% Polyamide  '
+ '66.5% Polyester  3.5% Elasthanne  30% Polyamide  '
+ '40% Viscose  60% Polyester  '
+ '37.8% Coton  24.5% Polyester  7.7% Acrylique  30% Viscose  '
+ '37.8% Coton  54.5% Polyester  7.7% Acrylique  '
+ '65.1% Polyester  3.5% Elasthanne  1.4% Fibre métallisée  30% Acétate  '
+ '35% Polyester  55.9% Viscose  8.4% Coton  0.7% Elasthanne  '
+ '35% Polyester  25.9% Viscose  8.4% Coton  0.7% Elasthanne  30% Acétate  '
+ '100% Viscose  100% Polyester  ' '50% Viscose  50% Polyester  '
+ '66.5% Polyamide  3.5% Fibre métallisée  30% Viscose  '
+ '60% Polyester  40% Polyuréthane  '
+ '42% Polyester  56.6% Viscose  1.4% Elasthanne  '
+ '44.8% Polyester  23.1% Viscose  2.1% Elasthanne  30% Acétate  '
+ '26.6% Coton  26.6% Acrylique  11.9% Polyester  0.7% Fibre métallisée  30% Viscose  '
+ '35% Laine  28% Polyester  7% Polyamide  30% Acétate  '
+ '89.5% Viscose  10.5% Polyamide  ' '0% Polyamide  0% Viscose  '
+ '77% Polyester  20% Viscose  3% Elasthanne  '
+ '18.9% Polyester  18.9% Acrylique  16.8% Coton  11.9% Laine  3.5% Autres fibres  30% Acétate  '
+ '79% Coton  ' '76% Polyester  18% Viscose  6% Elasthanne  '
+ '60% Polyester  38.8% Viscose  1.2% Elasthanne  '
+ '45% Polyester  40% Polyuréthane  15% Viscose  '
+ '60% Coton  40% Viscose  ' '60% Polyester  30% Polyamide  30% Viscose  '
+ '60% Polyester  30% Viscose  10% Polyamide  '
+ '-0.03% Elasthanne  -0.21% Polyester  -0.76% Coton  '
+ '50% Coton  48% Acrylique  2% Fibre métallisée  '
+ '58% Viscose  27% Polyamide  5% Elasthanne  '
+ '85% Polyester  14.4% Viscose  0.6% Elasthanne  '
+ '49% Polyester  18.9% Coton  2.1% Elasthanne  30% Viscose  '
+ '40% Polyester  30% Polyuréthane  30% Acétate  '
+ '0% Polyester  0% Elasthanne  '
+ '35.7% Jute  46.1% Coton  12.6% Polyester  5.6% Viscose  '
+ '70% Polypropylène  30% Polyester  ' '49% Acrylique  51% Coton  '
+ '51% Acrylique  49% Coton  '
+ '58.8% Coton  9.8% Viscose  0.7% Fibre métallisée  0.7% Polyamide  30% Acétate  '
+ '92.3% Viscose  7.7% Polyamide  '
+ '0% Modal  0% Polyester  0% Elasthanne  '
+ '80% Polyester  19% Polyamide  1% Fibre métallisée  '
+ '47.6% Viscose  18.9% Polyamide  3.5% Elasthanne  '
+ '0% Coton  0% Modal  ' '0% Modal  0% Polyester  '
+ '0% Coton  0% Lyocell  ' '0% Coton  ' '0% Viscose  0% Elasthanne  '
+ '0% Viscose  0% Polyester  '
+ '60% Polyester  30% Polyuréthane  10% Viscose  '
+ '61.6% Polyester  7% Polyamide  2.3% Elasthanne  29.1% Viscose  '
+ '70% Polyamide  7% Laine  30% Viscose  25% Polyester  8% LUREX  '
+ '80% Polyester  15% Fibre métallisée  5% Elasthanne  '
+ '0% Polyester  0% Viscose  0% Elasthanne  '
+ '47.6% Viscose  18.9% Polyamide  3.5% Elasthanne  30% Polyester  '
+ '0% Modal  0% Coton  0% Elasthanne  ' '96% Viscose  4% Elasthanne  '
+ '24.5% Polyester  37.8% Coton  7.7% Acrylique  30% Viscose  '
+ '44.8% Polyester  23.1% Viscose  1.4% Elasthanne  0.7% Polyamide  30% Acétate  '
+ '39.2% Coton  30.8% Polyester  30% Viscose  ' '0% Viscose  0% Lin  '
+ '0% Polyester  0% Fibre métallisée  0% Viscose  '
+ '77.6% Viscose  18.9% Polyamide  3.5% Elasthanne  '
+ '0% Polyester  0% Modal  0% Elasthanne  ' '100% Polyamide  0% Viscose  '
+ '64% Coton  23% Viscose  10% Polyester  2% Fibre métallisée  1% Elasthanne  '
+ '35% Polyester  65% Viscose  '
+ '532% Polyester  12.6% Viscose  4.2% Elasthanne  30% Acétate  ']
+- Nombre de valeurs manquantes (NaN) : 33204
+- Nombre de chaînes vides : 150
+
+Analyse de la colonne 'IDAr_Looks' :
+- Valeurs uniques : [0 1 8 2 6 3 4 5 9]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'Matiere' :
+- Valeurs uniques : [None 'Crêpe' 'Crêpe Marocain' 'Jersey' 'Satin' 'Denim' 'PU' 'MAILLE'
+ 'LUREX' 'POPELINE COTON' 'JERSEY' 'VISCOSE' 'COTON STRETCH' 'DENIM'
+ 'SATIN' 'DEVEAUX' '' 'COTON']
+- Nombre de valeurs manquantes (NaN) : 36562
+- Nombre de chaînes vides : 9
+
+Analyse de la colonne 'IDPlanComptable' :
+- Valeurs uniques : [   0   -1  664  761  717  874  716  718  765  137  798  663  754  780
+  704  703  696  713  701  353  743  744  420  163  865  676  560   91
+  155  293  290  791  790  705  762  325  930  134  822  801  980   97
+  782 1393  322  709 1390   87  924  409  369  356  719  710  758  753
+  694 1389  937  352  231  708  800 1394  799 1391 1392  917  185 1399
+  774 1397 1396  132  875  748  670  784  299  996  666  456  457  458
+  459  460 1400 1401 1398  740]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+Nombre de doublons détectés (hors 'IDArticle') : 17197
+### Décisions de nettoyage pour la table : df_article
+ - Suppression de la colonne : SaisiPar
+ - Suppression de la colonne : SaisiLe
+ - Suppression de la colonne : ModifiePar
+ - Suppression de la colonne : ModifieLe
+ - Suppression de la colonne : Etat
+ - Suppression de la colonne : IDGamme
+ - Suppression de la colonne : TempsClient
+ - Suppression de la colonne : Prix
+ - Suppression de la colonne : TauxTVA
+ - Suppression de la colonne : Image
+ - Suppression de la colonne : CodeDouane
+ - Suppression de la colonne : Composition
+ - Suppression de la colonne : PrixFac
+ - Suppression de la colonne : PoidsBrut
+ - Suppression de la colonne : PoidsNet
+ - Suppression de la colonne : NomenclatureValide
+ - Suppression de la colonne : Observations
+ - Suppression de la colonne : PrixEmballage
+ - Suppression de la colonne : AppliqueFodec
+ - Suppression de la colonne : TypeArticleService
+ - Suppression de la colonne : DateValidationNomenclature
+ - Suppression de la colonne : NomenclatureValidePar
+ - Suppression de la colonne : Dimensions
+ - Suppression de la colonne : TempsAtelier
+ - Suppression de la colonne : PoidsEmballage
+ - Suppression de la colonne : TempsUnitaire
+ - Suppression de la colonne : Emballage
+ - Suppression de la colonne : ReseauArt
+ - Suppression de la colonne : IDFibreComposition
+ - Suppression de la colonne : IDSupportArticle
+ - Suppression de la colonne : PrixOutlet
+ - Suppression de la colonne : PrixEtude
+ - Suppression de la colonne : IDClient
+ - Suppression de la colonne : IdProcess
+ - Suppression de la colonne : IdArticleBase
+ - Suppression de la colonne : SemiFini
+ - Suppression de la colonne : TypeTarif
+ - Suppression de la colonne : IdMeilleurOF
+ - Suppression de la colonne : IDTypeMatiereBase
+ - Suppression de la colonne : IDVarianteModele
+ - Suppression de la colonne : IDGenre
+ - Suppression de la colonne : IDBroderie
+ - Suppression de la colonne : IDSerigraphie
+ - Suppression de la colonne : IDGarniture
+ - Suppression de la colonne : IDTypeAccessoire
+ - Suppression de la colonne : IDTransfert
+ - Suppression de la colonne : IDCouleurGarniture
+ - Suppression de la colonne : IDCouleurBroderie
+ - Suppression de la colonne : IDCouleurSerigraphie
+ - Suppression de la colonne : StockMin
+ - Suppression de la colonne : StockAlerte
+ - Suppression de la colonne : IDNiveauControle
+ - Suppression de la colonne : IDCategorie
+ - Suppression de la colonne : IDCategoriereclamation
+ - Suppression de la colonne : IDCartouche
+ - Suppression de la colonne : IDArticleParent
+ - Suppression de la colonne : isParent
+ - Suppression de la colonne : QteFils
+ - Suppression de la colonne : IDTypeMatelassage
+ - Suppression de la colonne : IDMP
+ - Suppression de la colonne : IsMP
+ - Suppression de la colonne : IDDecorArticle
+ - Suppression de la colonne : IsSemiFini
+ - Suppression de la colonne : IDNorme
+ - Suppression de la colonne : IDArticleEtqEntretien
+ - Suppression de la colonne : Ecologique
+ - Suppression de la colonne : Publier
+ - Suppression de la colonne : Ordre
+ - Suppression de la colonne : Valeur
+ - Suppression de la colonne : Cadence
+ - Suppression de la colonne : ValeurTissu
+ - Suppression de la colonne : ValeurFourniture
+ - Suppression de la colonne : ValeurMP
+ - Suppression de la colonne : ValeurMPEuro
+ - Suppression de la colonne : ValeurMPAutre
+ - Suppression de la colonne : ValeurMPTunisie
+ - Suppression de la colonne : ValeurMPEuromed
+ - Suppression de la colonne : AQL
+ - Suppression de la colonne : AQLMineur
+ - Suppression de la colonne : AQLCritique
+ - Suppression de la colonne : TempsFinitions
+ - Suppression de la colonne : TauxSondageQlte
+ - Suppression de la colonne : FraisTransport
+ - Suppression de la colonne : AutresFrais
+ - Suppression de la colonne : TauxDefectueux
+ - Suppression de la colonne : TauxCommissionCA
+ - Suppression de la colonne : BaseStylisme
+ - Suppression de la colonne : DDV
+ - Suppression de la colonne : CODE_OLD
+ - Suppression de la colonne : IDPatronnage
+ - Suppression de la colonne : IDcomplexite
+ - Suppression de la colonne : Boutonnage
+ - Suppression de la colonne : SupportArt
+ - Suppression de la colonne : NbrPiecesColis
+ - Suppression de la colonne : NbrColisPalette
+ - Suppression de la colonne : PieceCarton
+ - Suppression de la colonne : prixMP
+ - Suppression des colonnes : Reference, ReferenceFssr, DateMEP
+ - Suppression des colonnes : CompositionMatiere, Matiere
+ - Joindre les correspondances à df_article pour les lignes où 'Article' est vide
+ - Remplacement des valeurs manquantes dans 'Article' par celles de 'Article_filled'
+Colonnes restantes après nettoyage : ['IDAr_Collection', 'IDArticle', 'Code', 'Article', 'IDAr_Couleur', 'IDArFamille', 'IDArSousFamille', 'IDGrille', 'IDSaison', 'NumInterne', 'IDFournisseur', 'ArticleLong', 'IDAr_Theme', 'PrixAchat', 'IDPays', 'IDUsine', 'IDAr_Looks', 'IDPlanComptable']
+Taille de la table après nettoyage : 36758 lignes et 18 colonnes
+ EDA de la table: magasin
+
+➡ Dimensions: 491 lignes, 23 colonnes
+
+➡ Aperçu des premières lignes:
+    IDMagasin                  Magasin  IsMP  IsPF  Etat  IsTampon  \
+0          3                NAF CADIZ     0     1     1         0   
+1          4            NAF LA LAGUNA     0     1     1         0   
+2          5               NAF POMBAL     0     1     1         0   
+3          6  NAF ALCAZAR DE SAN JUAN     0     1     0         0   
+4          7             NAF PAMPLONA     0     1     1         0   
+
+   IsIndisponible  IsImport  IsQuarantaine  IsSemiFini  ...  IsCoupe  \
+0               0         1              0           0  ...        0   
+1               0         1              0           0  ...        0   
+2               0         1              0           0  ...        0   
+3               0         0              0           0  ...        0   
+4               0         1              0           0  ...        0   
+
+   IDDestination IdParent  IDBoutique  isBoutique  IDPays  IDRegion  IDVille  \
+0              0        0           0           0     203        -1      208   
+1              0        0           0           0     203        -1       -1   
+2              0        0           0           0     205        -1      220   
+3              0        0           0           0     203        -1      210   
+4              0        0           0           0     203        -1      211   
+
+   IDSecteur  IDCategorie  
+0          0            1  
+1          0            1  
+2          0            1  
+3          0            1  
+4          0            1  
+
+[5 rows x 23 columns] 
+
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 491 entries, 0 to 490
+Data columns (total 23 columns):
+ #   Column          Non-Null Count  Dtype 
+---  ------          --------------  ----- 
+ 0   IDMagasin       491 non-null    int64 
+ 1   Magasin         491 non-null    object
+ 2   IsMP            491 non-null    int64 
+ 3   IsPF            491 non-null    int64 
+ 4   Etat            491 non-null    int64 
+ 5   IsTampon        491 non-null    int64 
+ 6   IsIndisponible  491 non-null    int64 
+ 7   IsImport        491 non-null    int64 
+ 8   IsQuarantaine   491 non-null    int64 
+ 9   IsSemiFini      491 non-null    int64 
+ 10  IsPcs           491 non-null    int64 
+ 11  parDefaut       491 non-null    int64 
+ 12  Code            491 non-null    object
+ 13  IsCoupe         491 non-null    int64 
+ 14  IDDestination   491 non-null    int64 
+ 15  IdParent        491 non-null    int64 
+ 16  IDBoutique      491 non-null    int64 
+ 17  isBoutique      491 non-null    int64 
+ 18  IDPays          491 non-null    int64 
+ 19  IDRegion        491 non-null    int64 
+ 20  IDVille         491 non-null    int64 
+ 21  IDSecteur       491 non-null    int64 
+ 22  IDCategorie     491 non-null    int64 
+dtypes: int64(21), object(2)
+memory usage: 88.4+ KB
+➡ Types de données:
+ None 
+
+➡ Valeurs manquantes:
+ Series([], dtype: int64) 
+
+➡ Colonnes avec peu de valeurs uniques <=10:
+  - IsMP: [0]
+  - IsPF: [1 0]
+  - Etat: [1 0]
+  - IsTampon: [0]
+  - IsIndisponible: [0]
+  - IsImport: [1 0]
+  - IsQuarantaine: [0]
+  - IsSemiFini: [0]
+  - IsPcs: [0]
+  - parDefaut: [0]
+  - IsCoupe: [0]
+  - IDDestination: [0]
+  - IdParent: [0]
+  - IDBoutique: [0]
+  - isBoutique: [0 1]
+  - IDPays: [203 205 201 202 200 210 206 204  -1   0]
+  - IDRegion: [-1  1  3  4  5  6  7  0]
+  - IDSecteur: [0 1]
+  - IDCategorie: [1 3 8 7 0 4 2 9 5]
+
+=== Colonnes numériques ===
+['IDMagasin', 'IsMP', 'IsPF', 'Etat', 'IsTampon', 'IsIndisponible', 'IsImport', 'IsQuarantaine', 'IsSemiFini', 'IsPcs', 'parDefaut', 'IsCoupe', 'IDDestination', 'IdParent', 'IDBoutique', 'isBoutique', 'IDPays', 'IDRegion', 'IDVille', 'IDSecteur', 'IDCategorie']
+
+=== Colonnes catégorielles ===
+['Magasin', 'Code']
+
+➡ Statistiques descriptives:
+         IDMagasin   IsMP        IsPF        Etat  IsTampon  IsIndisponible  \
+count  491.000000  491.0  491.000000  491.000000     491.0           491.0   
+mean   249.613035    0.0    0.708758    0.708758       0.0             0.0   
+std    143.170531    0.0    0.454798    0.454798       0.0             0.0   
+min      3.000000    0.0    0.000000    0.000000       0.0             0.0   
+25%    125.500000    0.0    0.000000    0.000000       0.0             0.0   
+50%    250.000000    0.0    1.000000    1.000000       0.0             0.0   
+75%    373.500000    0.0    1.000000    1.000000       0.0             0.0   
+max    496.000000    0.0    1.000000    1.000000       0.0             0.0   
+
+         IsImport  IsQuarantaine  IsSemiFini  IsPcs  ...  IsCoupe  \
+count  491.000000          491.0       491.0  491.0  ...    491.0   
+mean     0.572301            0.0         0.0    0.0  ...      0.0   
+std      0.495249            0.0         0.0    0.0  ...      0.0   
+min      0.000000            0.0         0.0    0.0  ...      0.0   
+25%      0.000000            0.0         0.0    0.0  ...      0.0   
+50%      1.000000            0.0         0.0    0.0  ...      0.0   
+75%      1.000000            0.0         0.0    0.0  ...      0.0   
+max      1.000000            0.0         0.0    0.0  ...      0.0   
+
+       IDDestination  IdParent  IDBoutique  isBoutique      IDPays  \
+count          491.0     491.0       491.0  491.000000  491.000000   
+mean             0.0       0.0         0.0    0.002037  187.228106   
+std              0.0       0.0         0.0    0.045129   53.017257   
+min              0.0       0.0         0.0    0.000000   -1.000000   
+25%              0.0       0.0         0.0    0.000000  201.000000   
+50%              0.0       0.0         0.0    0.000000  201.000000   
+75%              0.0       0.0         0.0    0.000000  203.000000   
+max              0.0       0.0         0.0    1.000000  210.000000   
+
+         IDRegion     IDVille   IDSecteur  IDCategorie  
+count  491.000000  491.000000  491.000000   491.000000  
+mean     0.804481  106.403259    0.002037     4.325866  
+std      2.601895  100.870883    0.045129     3.364843  
+min     -1.000000   -1.000000    0.000000     0.000000  
+25%     -1.000000    0.000000    0.000000     1.000000  
+50%     -1.000000   92.000000    0.000000     3.000000  
+75%      3.000000  193.000000    0.000000     9.000000  
+max      7.000000  301.000000    1.000000     9.000000  
+
+[8 rows x 21 columns] 
+
+
+Analyse de la colonne 'IDMagasin' :
+- Valeurs uniques : [  3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20
+  21  22  23  24  25  26  27  28  29  30  31  32  33  34  35  36  37  38
+  39  40  41  42  43  44  45  46  47  48  49  50  51  52  53  54  55  56
+  57  58  59  60  61  62  63  64  65  66  67  68  69  70  71  72  73  74
+  75  76  77  78  79  80  81  82  83  84  85  86  87  88  89  90  91  92
+  93  94  95  96  97  98  99 100 101 102 103 104 105 106 107 108 109 110
+ 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128
+ 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146
+ 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164
+ 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182
+ 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200
+ 201 202 203 204 205 206 208 209 210 211 212 213 214 215 216 217 218 219
+ 220 221 222 223 224 225 226 227 228 229 230 232 233 234 235 236 237 238
+ 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 256 257
+ 258 259 260 261 262 263 264 265 266 267 268 269 270 271 272 273 274 275
+ 276 277 278 279 280 281 282 283 284 285 286 287 288 289 290 291 292 293
+ 294 295 296 297 298 299 300 301 302 303 304 305 306 307 308 309 310 311
+ 312 313 314 315 316 317 318 319 320 321 322 323 324 325 326 327 328 329
+ 330 331 332 333 334 335 336 337 338 339 340 341 342 343 344 345 346 347
+ 348 349 350 351 352 353 354 355 356 357 358 359 360 361 362 363 364 365
+ 366 367 368 369 370 371 372 373 374 375 376 377 378 379 380 381 382 383
+ 384 385 386 387 388 389 390 391 392 393 394 395 396 397 398 399 400 401
+ 402 403 404 405 406 407 408 409 410 411 412 413 414 415 416 417 418 419
+ 420 421 422 423 424 425 426 427 428 429 430 431 432 433 434 435 436 437
+ 438 439 440 441 442 443 444 445 446 447 448 449 450 451 452 453 454 455
+ 456 457 458 459 460 461 462 463 464 465 466 467 468 469 470 471 472 473
+ 474 475 476 477 478 479 480 481 482 483 484 485 486 487 488 489 490 491
+ 492 493 494 495 496]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'Magasin' :
+- Valeurs uniques : ['NAF CADIZ' 'NAF LA LAGUNA' 'NAF POMBAL' 'NAF ALCAZAR DE SAN JUAN'
+ 'NAF PAMPLONA' 'NAF LEIRIA' 'NAF FIGUEIRA DA FOZ' 'NAF GUARDA'
+ 'NAF ALMERIA CENTRO' 'NAF FAMALICAO' 'NAF NAF MADRID-CONDE PEN'
+ 'NAF VIGO' 'NAF BURGOS' 'NAF SANTIAGO' 'NAF NAF MONACO' 'NAF NAF AUBENAS'
+ 'NAF NAF MONTAUBAN' 'NAF NAF LANNION' 'NAF NAF AURILLAC' 'NAF NAF VERNON'
+ 'NAF NAF BLOIS' 'NAF NAF AGEN' 'NAF NAF VICHY' 'NAF NAF MARMANDE'
+ 'NAF NAF DINAN' 'NAF NAF SOISSONS' 'NAF NAF FLERS' 'NAF NAF FOUGERES'
+ 'NAF NAF RODEZ' 'NAF NAF VOIRON' 'NAF NAF BAYEUX / KLH'
+ 'NAF NAF PERPIGNAN /' 'NAF NAF CHERBOURG/SA' 'NAF NAF VALENCIENNES'
+ 'NAF NAF TARBES' 'NAF NAF PESSAC' 'NAF NAF CAMBRAI'
+ 'NAF NAF ST BONNET DE' 'NAF NAF VILLEFRANCHE' 'NAF NAF CHARLEVILLE'
+ 'NAF NAF PERPIGNAN' 'NAF NAF VITRE' 'NAF NAF NANTES REZE'
+ 'NAF NAF ANGOULEME' 'NAF NAF MONTARGIS' 'NAF NAF  ORLEANS SAR'
+ 'FAREBERSVILLER' 'NAF ARRAS' 'NAF NAF  CLERMONT NA' 'NAF NAF EVREUX'
+ 'NAF NAF BERGERAC' 'NAF NAF ST ETIENNE' 'NAF NAF LA TESTE DE'
+ 'NAF NAF St Dizier' 'NAF NAF POITIERS' 'NAF NAF Reims'
+ 'NAF NAF ATHIS MONS' 'NAF NAF AUCH' 'NAF NAF SALAISE'
+ 'NAF NAF ANDREZIEUX' 'NAF NAF ST GENIS LAV' 'NAF NAF CHATEAUROUX'
+ 'NAF NAF BOURGOIN JAL' 'NAF NAF MONTIVILLIER' "NAF NAF SABLES D'OLO"
+ 'NAF NAF PERTUIS' 'NAF NAF RENNES CESSO' 'NAF NAF SAVENAY'
+ 'NAF NAF BRIVE LA GAI' 'NAF LIMOGES BOISSEUI' 'AURAY' 'NAFSAINTES'
+ 'NAFNAF BEAUVAIS' 'NAF NAF VIRE' 'NAF NAF ROCHEFORT' 'La Rochelle'
+ 'NAF THONON LES BAINS' 'NAF NAF CONCARNEAU' 'NAF NAF MONTAIGU'
+ 'NIEUWPOORT' 'Bruxelles' 'Mons' 'Westland' 'Ville 2' 'WAVRE'
+ 'NAF LIEGE MEDIACITE' 'NAF BRUXELLES TONGRES' 'NAF BELLE ILE'
+ 'MARKETPLACE' 'Girona' 'BCN- Rbla. Catalunya' 'BILBAO'
+ 'NAF NAF Bourg en bre' 'NAF NAF VAL THOIRY' 'NAF NAF ST QUENTIN'
+ 'NAF NAF CAP 3000' 'Nice Lingostiere' 'NAF NAF Nice Etoile'
+ 'NAF NAF CANNES' 'NAF NAF CAEN MONDEVI' 'NAF NAF CAEN 3'
+ 'NAF NAF LA ROCHELLE' 'NAF NAF BOURGES' 'NAF NAF DIJON TOISON'
+ 'NAF NAF Dijon Chenov' 'Besancon' 'BESANCON 2' 'NAF NAF PONTARLIER'
+ 'NAF NAF VALENCE 2' 'NAF NAF CHARTRES' 'Brest' 'NAF NAF QUIMPER 2'
+ 'NIMES 3 GEANT CASINO' 'Toulouse Blagnac' 'Portet sur Garonne'
+ 'Toulouse Gramont' 'NAF NAF BORDEAUX BEG' 'NAF NAF BORDEAUX LE'
+ 'NAF NAF ST MEDARD EN JALLES' 'Montpellier lattes' 'Montpellier Polygone'
+ 'NAF NAF BEZIERS' 'Rennes alma' 'Rennes st Gregoire'
+ 'NAF NAF RENNES PACE' 'NAF NAF ST PIERRE DE' 'Grenoble Grand Place'
+ 'NAF NAF VIENNE' 'Roanne' 'Nantes Calvaire' 'Nantes st Herblain'
+ 'Nantes st Sebastien' 'NANTES BEAULIEU 2' 'Angers Anjou' 'NAF NAF LAVAL'
+ 'NAF NAF NANCY 2' 'NAF NAF VERDUN' 'Vannes' 'Metz Semecourt' 'Thionville'
+ 'NAF NAF METZ WAVE' 'NAF NAF Villeneuve d' 'Euralille' 'Faches Thumesnil'
+ 'Dunkerque' 'NAF NAF COMPIEGNE' 'Noyelles Godault' 'BETHUNE'
+ 'NAF NAF LENS 2' 'NAF NAF COQUELLES' 'NAF NAF Clermont Fer'
+ 'NAF NAF BAYONNE BAB2' 'NAF NAF PAU LESCAR' 'Strasbourg Kleber'
+ 'NAF NAF STRASBOURG MUNDO' 'NAF NAF COLMAR HOUSSEN' 'NAF NAF MACON 2'
+ 'NAF NAF CHALON SUR S' 'Le mans' 'Annecy Epagny' 'Etrembieres'
+ 'ANNECY CENTRE VILLE' 'Rouen barentin' 'Rouen Corobi' 'NAF NAF DIEPPE'
+ 'NAF HAVRE COTY' 'Pontault Combault' "VAL D'EUROPE" 'CARRE SENART'
+ 'TORCY' 'Plaisir' 'St Quentin' 'VELIZY 2' 'NAF NAF AMIENS'
+ 'TOULON GRAND VAR' 'Avignon Pontet' 'Avignon cap Sud' 'NAF NAF LIMOGES'
+ 'NAF NAF AUXERRE' 'NAF NAF LA VILLE DU' 'Boulogne' 'NAF NAF LA DEFENSE'
+ 'NAF NAF ROSNY' 'Creteil 2' 'VINCENNES' 'NAF NAF BELLE EPINE'
+ 'Cergy Pontoise' 'ENGHIEN' 'NAF NAF LYON ST PRIE' 'NAF NAF Lyon Republi'
+ 'NAF NAF ECULLY' 'NAF NAF LYON PART DI' 'NAF NAF VILLEURBANNE'
+ 'NAF NAF AIX LES MILL' 'RIVOLI' 'NAF NAF PARIS GALAXI'
+ 'NAF NAF GAL LECLERC' 'NAF NAF GARE DU NORD' 'NAF NAF FORUM 2'
+ 'E BOUTIQUE ESPAGNE' 'NAF NAF NEUMARKT' 'NAF NAF SAINT LAZARE' 'DINARD'
+ 'NAFNAF E-BOUTIQUE' 'NAF NAF MARSEILLE BOURSE' 'NAF NAF PAU'
+ 'NAF NAF SETE' 'NAF NAF NARBONNE' 'NAF NAF CARCASSONNE' 'NAF NAF CASTRES'
+ 'NAF NAF ROUFFIAC' 'NAF NAF ALBI' 'NAF NAF SO OUEST' ' '
+ 'NAF NAF ANGERS ATOLL' 'NAF NAF ROCHE SUR YON' 'NAF NAF ALENCON'
+ 'NAF NAF RENNES COLOMBIA' 'NAF NAF LOMME' 'NAF NAF SAINT OMER' ''
+ 'NAF NAF TOULOUSE ALSACE LORRA' 'NAF NAF LILLE'
+ 'NAF NAF FAUBOURG ST ANTOINE' 'NAF NAF ST LO'
+ 'NAF NAF NANCY ST.SEBASTIEN' 'NAF NAF OUTLET SAINT DENIS'
+ 'NAF NAF MARSEILLE ST FERREOL' 'NAF NAF BEYNOST' 'NAF NAF COLMAR'
+ 'NAF NAF MULHOUSE' 'NAF NAF OUTLET NAILLOUX' 'NAF NAF TOURS LUSSIGNY'
+ 'NAF NAF BORDEAUX MERIADECK' 'NAF NAF AIX EN PROVENCE'
+ 'NAF NAF MARSEILLE LA VALENTINE' 'NAF NAF BREST' 'NAF NAF PARIS GAITE'
+ 'NAF NAF DAX' 'NAF NAF PASSAGE DU HAVRE' 'NAF NAF ST TROPEZ'
+ 'NAF NAF OUTLET PONT STE MARIE' 'NAF NAF MONTLUCON' 'NAF NAF PERIGUEUX'
+ 'NAF NAF NIORT' 'INNO WOLUWE' 'INNO LIEGE' 'INNO WAASLAND'
+ 'INNO RUE NEUVE' 'BE MOLECULE' 'BE DE NIEUWE BEER' 'BE ESPRIT'
+ 'POINT CARRE HUY' 'POINT CARRE NEUPRE' 'POINT CARRE WAREMME'
+ 'POINT CARRE PHILIPPEVILLE' 'POINT CARRE BARCHON' 'POINT CARRE BEAURAING'
+ 'INNO ANVERS' 'POINT CARRE DINANT' 'POINT CARRE VIRTON'
+ 'POINT CARRE CINEY' 'E. COMMERCE POINT CARRE' 'POINT CARRE SAINT MEMMIE'
+ 'POINT CARRE ARLON' 'INNO NAMUR' 'INNO LOUISE' 'INNO SCHOTEN'
+ 'POINT CARRE ANDENNE' 'POINT CARRE FOSSES-LA-VILLE' 'POINT CARRE TUBIZE'
+ 'POINT CARRE RECOGNE' 'POINT CARRE SPA' 'POINT CARRE ATH'
+ 'POINT CARRE JAMBES' 'POINT CARRE FROYENNES' 'POINT CARRE COUVIN'
+ 'POINT CARRE PCF SOIGNIES' 'POINT CARRE KOKSYDE' 'BE BELIS FASHION'
+ 'POINT CARRE COUILLET' 'BE MYSTORE' 'INNO BASCULE' 'INNO CHARLEROI'
+ 'INNO GENT' 'POINT CARRE BRIEY' 'POINT CARRE MARCHE-EN-FAMENNE'
+ 'POINT CARRE GEMBLOUX' 'POINT CARRE ANDERLUE' 'POINT CARRE PERUWELZ'
+ 'POINT CARRE FLORENVILLE' 'BE VILLE NEUVE' 'BE TRICOBEL'
+ 'POINT CARRE FLORINSTORE HORNU' 'COIN MESTRE' 'COIN PADOVA'
+ 'COIN TRIESTE' 'COIN TREVISO' 'COIN VERONA' 'COIN VICENZA'
+ 'COIN MILANO 5 GIORNATE' 'COIN BERGAMO' 'COIN MILANO VERCELLI'
+ 'COIN BRESCIA' 'COIN VARESE' 'COIN LIVORNO' 'COIN MILANO CANTORE'
+ 'COIN GENOVA TEATRO MAR' 'COIN NAPOLI' 'COIN ROMA SAN GIOVANNI'
+ 'COIN ROMA CINECITTA' 'COIN CATANIA' 'COIN COMO' 'COIN BOLOGNA RIZZOLI'
+ 'COIN CAMPI BISENZIO' 'COIN ROMA BUFALOTTA' 'COIN LECCE'
+ 'COIN CARUGATE CAROSELL' 'COIN TORINO LINGOTTO' 'COIN BARI' 'COIN ROME'
+ 'CENTRAL' 'D_BONDY' 'NAF NAF BELGIQUE' 'RONDA DE CÓRDOBA' 'SEVILLA DUQUE'
+ 'SABADELL' 'PLAZA CATALUNYA' 'PRECIADOS' 'GOYA' 'LISBOA' 'DIAGONAL'
+ 'PINTOR SOROLLA' 'MURCIA' 'PRINCESA' 'VIGO' 'CANARIAS' 'MALAGA'
+ 'ZARAGOZA' 'NUEVO CENTRO' 'LA CORUNA' 'VALLADOLID' 'ALICANTE' 'LEON'
+ 'MALLORCA' 'VILA NOVA DE GAIA' 'JAEN' 'BADAJOZ' 'TENERIFE'
+ 'CAMPO DE NACIONES-MADRID' 'AVILES' 'VALENCIA AV FRA' 'SANCHINARRO'
+ 'GR ARABIAL' 'GIRONA' 'SAN JOSE DE VALDERAS' 'GIJON' 'PUERTO VENECIA'
+ 'EL EJIDO ALMERIA' 'SALAMANCA' 'TALAVERA' 'SANTIAGO' 'CORNELLA'
+ 'SANTANDER' 'CAN DRAGO' 'EL BERCIAL' 'ELX' 'SAN JUAN DE AZNALFARACHE'
+ 'LAS PALMAS' 'ALBACETE II' 'TARRAGONA' 'VITORIA' 'GRANADA GENIL'
+ 'ILLA DIAGONAL' 'ALGECIRAS' 'OVIEDO - URIA' 'ALCALA' 'CADIZ' 'CASTELLON'
+ 'COIN FIRENZE LOGGIA' 'UPSIDE FASHION SRL' 'Coinette Taranto' 'CARTAGENA'
+ 'JEREZ DE LA FRONTERA' 'MGITV' 'MGESPV' 'MGBELGV' 'NotS'
+ 'CAGLIARI DANTE UPIM' 'FERRARA' 'FI/CIMABUE UPIM' 'GE/XX SETT UPIM'
+ 'MI B.AIRES' 'MI/CORVETTO UPIM' 'MI/FARINI UPIM' 'MILANO MARGHERA'
+ 'NA FUORIGROTTA UPIM' 'RM AURELIA UPIM' 'RM PRATI FISCALI UPIM'
+ 'RM/APPIA UPIM' 'ROMA PORTE DI ROMA' 'RM/SM.MAGGIORE UPIM' 'SANREMO NEW'
+ 'TRIESTE CORSO UPIM' 'NEW NAF NAF ITALIE srl' 'EC75' 'C904' 'C066 UPIM'
+ 'P905']
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 76
+
+Analyse de la colonne 'Code' :
+- Valeurs uniques : ['A207' 'A215' 'A244' 'A259' 'A261' 'A265' 'A266' 'A267' 'A321' 'A323'
+ 'A326' 'A338' 'A339' 'A341' 'AF01' 'AF28' 'AF30' 'AF33' 'AF34' 'AF35'
+ 'AF36' 'AF39' 'AF41' 'AF43' 'AF46' 'AF47' 'AF48' 'AF49' 'AF53' 'AF54'
+ 'AF55' 'AF56' 'AF59' 'AF60' 'AF61' 'AF62' 'AF63' 'AF66' 'AF71' 'AF73'
+ 'AF74' 'AF76' 'AF79' 'AF80' 'AF81' 'AF84' 'AF85' 'AF86' 'AF89' 'AF92'
+ 'AF93' 'AF94' 'AF96' 'AF97' 'AF98' 'AF99' 'AFA1' 'AFA3' 'AFA4' 'AFA5'
+ 'AFA6' 'AFA9' 'AFB1' 'AFB5' 'AFB6' 'AFB8' 'AFB9' 'AFC0' 'AFC2' 'AFC3'
+ 'AFC4' 'AFC5' 'AFC7' 'AFC8' 'AFD0' 'AFD1' 'AFD2' 'AFD4' 'AFD5' 'BF13'
+ 'BW02' 'BW10' 'BW15' 'BW17' 'BW18' 'BW19' 'BW20' 'BW22' 'EC21' 'ES02'
+ 'ES24' 'ES25' 'F011' 'F012' 'F021' 'F067' 'F068' 'F06A' 'F06H' 'F142'
+ 'F144' 'F174' 'F181' 'F211' 'F212' 'F251' 'F252' 'F253' 'F265' 'F281'
+ 'F291' 'F294' 'F303' 'F314' 'F316' 'F317' 'F336' 'F338' 'F33B' 'F341'
+ 'F342' 'F345' 'F351' 'F355' 'F358' 'F375' 'F382' 'F386' 'F421' 'F442'
+ 'F443' 'F445' 'F449' 'F494' 'F511' 'F531' 'F542' 'F551' 'F561' 'F572'
+ 'F573' 'F574' 'F593' 'F595' 'F597' 'F599' 'F601' 'F622' 'F624' 'F625'
+ 'F628' 'F633' 'F642' 'F643' 'F672' 'F676' 'F684' 'F712' 'F713' 'F721'
+ 'F741' 'F742' 'F743' 'F763' 'F764' 'F768' 'F769' 'F772' 'F775' 'F777'
+ 'F778' 'F785' 'F787' 'F789' 'F800' 'F83B' 'F842' 'F843' 'F872' 'F891'
+ 'F915' 'F923' 'F925' 'F93I' 'F944' 'F948' 'F949' 'F952' 'F954' 'FL05'
+ 'FL07' 'FL08' 'FL11' 'FL12' 'FM14' 'FP40' 'FP43' 'FP49' 'FP52' 'FP53'
+ 'WE01' 'AA11' 'FP55' 'F357' 'AF21C' 'FM12' 'F641' 'AFB4' 'AFB3' 'AFA8'
+ 'AF78' 'AF83' 'AF38' 'F928' 'FP19' 'AF82' 'AF31' 'AF91' 'F353' 'F598'
+ 'F627' 'AF77' 'F31C' 'F594' 'FP35' 'AF87' 'F541' 'F93L' 'F371' 'FM06'
+ 'AF90' 'F682' 'F683' 'F31E' 'F372' 'F334' 'FM16' 'FM18' 'F293' 'FP54'
+ 'AF95' 'FP51' 'AFD3' 'F833' 'F103' 'AFA0' 'AFB0' 'F791' 'WEB' 'FP59'
+ 'DCMR2' 'DENA1' 'DESP1' 'DENA2' 'F93B' 'DBNEG' 'DBLDI' 'DBRET' 'DBTUN'
+ 'A238' 'A251' 'A252' 'A269' 'A342' 'A343' 'A344' 'A285' 'A287' 'A286'
+ 'A284' 'A282' 'A288' 'A299' 'A289' 'A279' 'A294' 'A311' 'A315' 'A276'
+ 'A228' 'A254' 'A270' 'A292' 'A293' 'A298' 'A277' 'A300' 'A307' 'A309'
+ 'A280' 'A314' 'A318' 'A337' 'A306' 'A283' 'A317' 'A225' 'A227' 'A231'
+ 'A312' 'A278' 'A290' 'A295' 'A297' 'A308' 'A340' 'A327' 'A316' 'C001'
+ 'C002' 'C003' 'C004' 'C005' 'C006' 'C007' 'C008' 'C009' 'C010' 'C011'
+ 'C012' 'C013' 'C014' 'C015' 'C016' 'C017' 'C018' 'C019' 'C020' 'C021'
+ 'C022' 'C023' 'C024' 'C026' 'C028' 'C029' 'CENTRAL' 'D_BONDY' 'AFA2'
+ 'NAF NAF BELGIQUE' 'F59G' 'F78A' 'EC06' 'EC25' 'EC26' 'EC02' 'EC01'
+ 'EC03' 'EC04' 'EC05' 'EC07' 'EC08' 'EC09' 'EC10' 'EC11' 'EC12' 'EC13'
+ 'EC14' 'EC15' 'EC18' 'EC19' 'EC20' 'EC22' 'EC23' 'EC24' 'EC29' 'EC30'
+ 'EC31' 'EC32' 'EC33' 'EC36' 'EC37' 'EC44' 'EC45' 'EC46' 'EC47' 'EC48'
+ 'EC67' 'EC69' 'EC70' 'EC71' 'EC72' 'EC73' 'EC74' 'EC81' 'EC83' 'EC84'
+ 'EC85' 'EC86' 'EC90' 'EC91' 'EC92' 'EC93' 'EC94' 'EC95' 'EC96' 'EC97'
+ 'EC98' 'EC99' 'C025' 'G24' 'A336' 'SV03' 'AS54' 'AS55' 'AS56' 'AS57'
+ 'AS58' 'AS59' 'BF06' 'A291' 'C027' 'AD01' 'AW06C' 'AW01C' 'AW02C' 'AY01'
+ 'AY02' 'AY03' 'AY04' 'AY05' 'AY06' 'AY07' 'AY08' 'AY09' 'AY10' 'AY11'
+ 'AY12' 'AY13' 'AY14' 'AY15' 'AY16' 'AY17' 'AY18' 'AY19' 'AY20' 'AY21'
+ 'AY22' 'AY23' 'AY24' 'AY25' 'AY26' 'AW03C' 'ZA01' 'ZA02' 'ZA03' 'ZA04'
+ 'ZA05' 'ZA06' 'ZA07' 'ZA08' 'ZA09' 'ZA10' 'ZA11' 'ZA12' 'ZA15' 'ZA16'
+ 'DVEE' 'A324' 'C030' 'EC100' 'EC101' 'ITAL' 'ESP' 'BELG' 'C033' 'EC16'
+ 'EC17' 'EC40' 'C050' 'C051' 'C052' 'C053' 'C054' 'C055' 'C056' 'C057'
+ 'C058' 'C059' 'C060' 'C061' 'C062' 'C063' 'C064' 'C065' 'G21' 'EC75'
+ 'C904' 'C066' 'P905' 'F270' 'F501']
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'isBoutique' :
+- Valeurs uniques : [0 1]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'IDPays' :
+- Valeurs uniques : [203 205 201 202 200 210 206 204  -1   0]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'IDRegion' :
+- Valeurs uniques : [-1  1  3  4  5  6  7  0]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'IDVille' :
+- Valeurs uniques : [208  -1 220 210 211 221 222 223 212 224 213 214 215 216  76   1   2   4
+   5   6   7   9  10  11  12  13  14  15  16  17  18  19  20  21  22  23
+  24  25  26  27  28  29  31  32  33  37  38  40  43  44  45  47  48  52
+  54  55  56  57  59  61  64  65  66  67  68  69  70  71  72  73  74  75
+ 189 190 191 200 184 185 186 207 206 219 217 188 218  78  79  80  81  82
+  83  85  86  87  88  89  90  91 194  92  93  94  95  96  97  98  99 102
+ 101 199 103 104 105 106 107 204 108 110 196 111 112 113 114 115  50 202
+ 116 197 117 118 119 120 121 122 123 125 127 128 129 130 132 133 135 136
+ 137 203 201 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154
+ 155 156 159 187 161 162 163 164 165 166 167 169 171 172 173 174 175 176
+ 177 178 179 181 182 183 276 205 180 134  63  58  30  35   8 168   0  34
+   3  42 124 131  39 170  41 138 139 100 109 192  46 160  84  51  60 158
+ 272 273 240 241 242 251 252 250 248 253 275 246 255 261 264 243 270 274
+ 258 244 260 247 263 266 267 236 249 237 268 269 271 262 245 254 256 257
+ 259 239 238 265 277 278 279 280 281 282 284 283 285 286 287 288 289 290
+ 291 292 293 294 295 296 297 298 299 300  53 126 157 225 226 227 228 229
+ 198 230 231 232 233 234 235 301]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'IDSecteur' :
+- Valeurs uniques : [0 1]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'IDCategorie' :
+- Valeurs uniques : [1 3 8 7 0 4 2 9 5]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+Liste des codes des magasins avec des valeurs manquantes : []
+Liste des codes des magasins avec des chaînes vides : ['AF77', 'F371', 'AFD3', 'WEB', 'FP59', 'DCMR2', 'DENA1', 'DESP1', 'DENA2', 'F93B', 'DBNEG', 'DBLDI', 'DBRET', 'DBTUN', 'AFA2', 'F59G', 'F78A', 'EC91', 'C025', 'G24', 'A336', 'SV03', 'AS54', 'AS55', 'AS56', 'AS57', 'AS58', 'AS59', 'BF06', 'A291', 'AD01', 'AW06C', 'AW01C', 'AW02C', 'AY01', 'AY02', 'AY03', 'AY04', 'AY05', 'AY06', 'AY07', 'AY08', 'AY09', 'AY10', 'AY11', 'AY12', 'AY13', 'AY14', 'AY15', 'AY16', 'AY17', 'AY18', 'AY19', 'AY20', 'AY21', 'AY22', 'AY23', 'AY24', 'AY25', 'AY26', 'AW03C', 'ZA01', 'ZA02', 'ZA03', 'ZA04', 'ZA05', 'ZA06', 'ZA07', 'ZA08', 'ZA09', 'ZA10', 'ZA11', 'ZA12', 'ZA15', 'ZA16', 'DVEE']
+Liste des magasins avec des chaînes vides, triée par CodeMag :
+     Code Magasin
+409  A291        
+400  A336        
+411  AD01        
+221  AF77        
+337  AFA2        
+..    ...     ...
+451  ZA10        
+452  ZA11        
+453  ZA12        
+454  ZA15        
+455  ZA16        
+
+[76 rows x 2 columns]
+Nombre de magasins vides après remplissage : 0
+Nombre de doublons détectés (hors 'IDMagasin') : 0
+### Décisions de nettoyage pour la table : df_magasin
+ - Suppression de la colonne : IsMP
+ - Suppression de la colonne : IsPF
+ - Suppression de la colonne : Etat
+ - Suppression de la colonne : IsTampon
+ - Suppression de la colonne : IsImport
+ - Suppression de la colonne : IsIndisponible
+ - Suppression de la colonne : IsQuarantaine
+ - Suppression de la colonne : IsSemiFini
+ - Suppression de la colonne : IsPcs
+ - Suppression de la colonne : parDefaut
+ - Suppression de la colonne : IsCoupe
+ - Suppression de la colonne : IDDestination
+ - Suppression de la colonne : IdParent
+ - Suppression de la colonne : IDBoutique
+ - Remplissage des valeurs vides dans la colonne 'Magasin' en utilisant la correspondance avec la colonne 'Code'
+ - Extraire les magasins correspondants à ces codes, triée par ordre croissant des codes de magasins
+Colonnes restantes après nettoyage : ['IDMagasin', 'Magasin', 'Code', 'isBoutique', 'IDPays', 'IDRegion', 'IDVille', 'IDSecteur', 'IDCategorie']
+Taille de la table après nettoyage : 491 lignes et 9 colonnes
+ EDA de la table: couleur
+
+➡ Dimensions: 2931 lignes, 13 colonnes
+
+➡ Aperçu des premières lignes:
+    IDAr_Couleur      Couleur  Etat  Code TypeVisuel  IDSupportArCouleur  \
+0             1     AMARETTO     1  G1B2        Uni                   0   
+1             2        ANISE     1  G1A8        Uni                   0   
+2             3         AQUA     1  G14O        Uni                   0   
+3             4    BLEU AZUR     1  G17D        Uni                   0   
+4             5  BLEU WORKER     1  G1A0        Uni                   0   
+
+  Couleur_AN  NumInterne Commentaires  IDAr_TypeMotif    RVB_Hex Reference  \
+0                      0         None               0                        
+1                      0         None               0                        
+2                      0         None               0  #00DBD0DB             
+3                      0         None               0  #00FF887F             
+4                      0         None               0                        
+
+  MotifCouleur  
+0         None  
+1         None  
+2         None  
+3         None  
+4         None   
+
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 2931 entries, 0 to 2930
+Data columns (total 13 columns):
+ #   Column              Non-Null Count  Dtype 
+---  ------              --------------  ----- 
+ 0   IDAr_Couleur        2931 non-null   int64 
+ 1   Couleur             2931 non-null   object
+ 2   Etat                2931 non-null   int64 
+ 3   Code                2931 non-null   object
+ 4   TypeVisuel          2931 non-null   object
+ 5   IDSupportArCouleur  2931 non-null   int64 
+ 6   Couleur_AN          2931 non-null   object
+ 7   NumInterne          2931 non-null   int64 
+ 8   Commentaires        0 non-null      object
+ 9   IDAr_TypeMotif      2931 non-null   int64 
+ 10  RVB_Hex             2931 non-null   object
+ 11  Reference           2931 non-null   object
+ 12  MotifCouleur        0 non-null      object
+dtypes: int64(5), object(8)
+memory usage: 297.8+ KB
+➡ Types de données:
+ None 
+
+➡ Valeurs manquantes:
+ Commentaires    2931
+MotifCouleur    2931
+dtype: int64 
+
+➡ Colonnes avec peu de valeurs uniques <=10:
+  - Etat: [1 0]
+  - IDSupportArCouleur: [ 0  2  1 -1  3]
+  - Commentaires: [None]
+  - IDAr_TypeMotif: [0]
+  - Reference: ['']
+  - MotifCouleur: [None]
+
+=== Colonnes numériques ===
+['IDAr_Couleur', 'Etat', 'IDSupportArCouleur', 'NumInterne', 'IDAr_TypeMotif']
+
+=== Colonnes catégorielles ===
+['Couleur', 'Code', 'TypeVisuel', 'Couleur_AN', 'Commentaires', 'RVB_Hex', 'Reference', 'MotifCouleur']
+
+➡ Statistiques descriptives:
+        IDAr_Couleur         Etat  IDSupportArCouleur   NumInterne  \
+count   2931.000000  2931.000000         2931.000000  2931.000000   
+mean    1492.091436     0.973729            0.020471    40.419993   
+std      873.715218     0.159967            0.194438   107.078211   
+min        1.000000     0.000000           -1.000000     0.000000   
+25%      735.500000     1.000000            0.000000     0.000000   
+50%     1468.000000     1.000000            0.000000     0.000000   
+75%     2268.500000     1.000000            0.000000     0.000000   
+max     3002.000000     1.000000            3.000000   486.000000   
+
+       IDAr_TypeMotif  
+count          2931.0  
+mean              0.0  
+std               0.0  
+min               0.0  
+25%               0.0  
+50%               0.0  
+75%               0.0  
+max               0.0   
+
+
+Analyse de la colonne 'IDAr_Couleur' :
+- Valeurs uniques : [   1    2    3 ... 3000 3001 3002]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'Couleur' :
+- Valeurs uniques : ['AMARETTO' 'ANISE' 'AQUA' ... 'PYTHON KAKI' 'LEOPARD BORDEAUX' 'WALNUT']
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 359
+
+Analyse de la colonne 'Etat' :
+- Valeurs uniques : [1 0]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'Code' :
+- Valeurs uniques : ['G1B2' 'G1A8' 'G14O' ... '484' '485' '486']
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 359
+
+Analyse de la colonne 'TypeVisuel' :
+- Valeurs uniques : ['Uni' 'Imprimé' 'Fantaisie' 'Jacquard' 'Bicolore' '' 'IMPRIME' 'AUCUN'
+ 'VERT OLIVE' 'NOIR' 'MULTI COLOR ROSE' 'JACQUARD' 'Rayures' 'imprimer '
+ 'VERT LAMER ']
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 2805
+
+Analyse de la colonne 'IDSupportArCouleur' :
+- Valeurs uniques : [ 0  2  1 -1  3]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'Couleur_AN' :
+- Valeurs uniques : ['' '3000' 'BOUBA PRINT' 'BOUBOU PRINT' 'LIGHTHOUSE RED' 'AUCUN' 'NUDE'
+ 'CHARCOAL' 'CHARCOAL BLACK' "BLEU D'HIVER" 'VERT LAMER ']
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 2921
+
+Analyse de la colonne 'NumInterne' :
+- Valeurs uniques : [  0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17
+  18  19  20  21  22  23  24  25  26  27  28  29  30  31  32  33  34  35
+  36  37  38  39  40  41  42  43  44  45  46  47  48  49  50  51  52  53
+  54  55  56  57  58  59  60  61  62  63  64  65  66  67  68  69  70  71
+  72  73  74  75  76  77  78  79  80  81  82  83  84  85  86  87  88  89
+  90  91  92  93  94  95  96  97  98  99 100 101 102 103 104 105 106 107
+ 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125
+ 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143
+ 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161
+ 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179
+ 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197
+ 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215
+ 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233
+ 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251
+ 252 253 254 255 256 257 258 259 260 261 262 263 264 265 266 267 268 269
+ 270 271 272 273 274 275 276 277 278 279 280 281 282 283 284 285 286 287
+ 288 289 290 291 292 293 294 295 296 297 298 299 300 301 302 303 304 305
+ 306 307 308 309 310 311 312 313 314 315 316 317 318 319 320 321 322 323
+ 324 325 326 327 328 329 330 331 332 333 334 335 336 337 338 339 340 341
+ 342 343 344 345 346 347 348 349 350 351 352 353 354 355 356 357 358 359
+ 360 361 362 363 364 365 366 367 368 369 370 371 372 373 374 375 376 377
+ 378 379 380 381 382 383 384 385 386 387 388 389 390 391 392 393 394 395
+ 396 397 398 399 400 401 402 403 404 405 406 407 408 409 410 411 412 413
+ 414 415 416 417 418 419 420 421 422 423 424 425 426 427 428 429 430 431
+ 432 433 434 435 436 437 438 439 440 441 442 443 444 445 446 447 448 449
+ 450 451 452 453 454 455 456 457 458 459 460 461 462 463 464 465 466 467
+ 468 469 470 471 472 473 474 475 476 477 478 479 480 481 482 483 484 485
+ 486]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'RVB_Hex' :
+- Valeurs uniques : ['' '#00DBD0DB' '#00FF887F' '#00D223D0' '#0081A1FA' '#00B3BFE4'
+ '#00060607' '#00B1D0E5' '#00ABBCE6' '#00FEF7FE' '#00FFFFFF' '#004A8ABE'
+ '#00E1FBFC' '#004437D9' '#00C8A363' '#005E45E4' '#00FFF7F4' '#004803D6'
+ '#003780F4' '#007D3D54' '#00B6D6B1' '#006485AB' '#00D1D3B0' '#002D45FF'
+ '#009999CC' '#00973F20' '#004DBADE' '#009A785B' '#008E4D77' '#00BFC0F7'
+ '#00C7E1B8' '#00D710D5' '#00' '#005B8C7B' '19-0201 TCX' '19-0201'
+ '#00E0E0FD' '378661' 'D2386C' '89A06B' 'D93744' '4A5FA5' '#005F393A'
+ '#009E7AED' '#0070BFF1' '#00FF9900' '#0000CC99' '#00621161']
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 2881
+Lignes avec 'Couleur' et 'Code' vides (chaînes vides) :
+      IDAr_Couleur Couleur  Etat Code  IDSupportArCouleur  NumInterne
+2129          2200             1                        0           0
+2130          2201             1                        0           0
+2131          2202             1                        0           0
+2132          2203             1                        0           0
+2133          2204             1                        0           0
+...            ...     ...   ...  ...                 ...         ...
+2483          2554             1                        0           0
+2484          2555             1                        0           0
+2485          2556             1                        0           0
+2486          2557             1                        0           0
+2487          2558             1                        0           0
+
+[359 rows x 6 columns]
+Nombre de lignes après modification des valeurs vides :
+       Couleur  Code
+0     AMARETTO  G1B2
+1        ANISE  G1A8
+2         AQUA  G14O
+3    BLEU AZUR  G17D
+4  BLEU WORKER  G1A0
+Nombre de doublons détectés (hors 'IDAr_Couleur') : 359
+### Décisions de nettoyage pour la table : df_arcouleur
+ - Suppression de la colonne : MotifCouleur
+ - Suppression de la colonne : Commentaires
+ - Suppression de la colonne : Reference
+ - Suppression de la colonne : IDAr_TypeMotif
+ - Suppression de la colonne : RVB_Hex
+ - Suppression de la colonne : Couleur_AN
+ - Suppression de la colonne : TypeVisuel
+ - Remplacement des valeurs vides dans la colonne 'Couleur' par 'NAN'
+ - Remplacement des valeurs vides dans la colonne 'Code' par 'NAN'
+Colonnes restantes après nettoyage : ['IDAr_Couleur', 'Couleur', 'Etat', 'Code', 'IDSupportArCouleur', 'NumInterne']
+Taille de la table après nettoyage : 2931 lignes et 6 colonnes
+ EDA de la table: arfamille
+
+➡ Dimensions: 48 lignes, 9 colonnes
+
+➡ Aperçu des premières lignes:
+    IDArFamille        Famille  Etat Code  IDChaineMontage  QtePPP  Type  \
+0            1  BERMUDA/SHORT     1    B                0       0     0   
+1            2        CHEMISE     1    C                0       0     0   
+2            3           PULL     1    U                0       0     0   
+3            4           ROBE     1    R                0       0     0   
+4            5           JUPE     1    J                0       0     0   
+
+  CodeDouane  SaisonObligatoire  
+0                             0  
+1                             0  
+2                             0  
+3                             0  
+4                             0   
+
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 48 entries, 0 to 47
+Data columns (total 9 columns):
+ #   Column             Non-Null Count  Dtype 
+---  ------             --------------  ----- 
+ 0   IDArFamille        48 non-null     int64 
+ 1   Famille            48 non-null     object
+ 2   Etat               48 non-null     int64 
+ 3   Code               48 non-null     object
+ 4   IDChaineMontage    48 non-null     int64 
+ 5   QtePPP             48 non-null     int64 
+ 6   Type               48 non-null     int64 
+ 7   CodeDouane         48 non-null     object
+ 8   SaisonObligatoire  48 non-null     int64 
+dtypes: int64(6), object(3)
+memory usage: 3.5+ KB
+➡ Types de données:
+ None 
+
+➡ Valeurs manquantes:
+ Series([], dtype: int64) 
+
+➡ Colonnes avec peu de valeurs uniques <=10:
+  - Etat: [1 0]
+  - IDChaineMontage: [0]
+  - QtePPP: [0]
+  - Type: [0]
+  - CodeDouane: ['' 'chaussure ']
+  - SaisonObligatoire: [0 1]
+
+=== Colonnes numériques ===
+['IDArFamille', 'Etat', 'IDChaineMontage', 'QtePPP', 'Type', 'SaisonObligatoire']
+
+=== Colonnes catégorielles ===
+['Famille', 'Code', 'CodeDouane']
+
+➡ Statistiques descriptives:
+        IDArFamille       Etat  IDChaineMontage  QtePPP  Type  \
+count    48.000000  48.000000             48.0    48.0  48.0   
+mean     30.166667   0.520833              0.0     0.0   0.0   
+std      16.330800   0.504852              0.0     0.0   0.0   
+min       1.000000   0.000000              0.0     0.0   0.0   
+25%      19.750000   0.000000              0.0     0.0   0.0   
+50%      31.500000   1.000000              0.0     0.0   0.0   
+75%      43.250000   1.000000              0.0     0.0   0.0   
+max      56.000000   1.000000              0.0     0.0   0.0   
+
+       SaisonObligatoire  
+count          48.000000  
+mean            0.020833  
+std             0.144338  
+min             0.000000  
+25%             0.000000  
+50%             0.000000  
+75%             0.000000  
+max             1.000000   
+
+
+Analyse de la colonne 'IDArFamille' :
+- Valeurs uniques : [ 1  2  3  4  5  6  7  8  9 10 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+ 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 51 52 53 54 55 56]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'Famille' :
+- Valeurs uniques : ['BERMUDA/SHORT' 'CHEMISE' 'PULL' 'ROBE' 'JUPE' 'T-SHIRT' 'COMBINAISON'
+ 'VESTE' 'TOP' 'PANTALON/PANT' 'BOITE CADEAU' 'ECHARPE' 'BONNET' 'FOULARD'
+ 'GANT' 'BANDEAU' 'PONCHO' 'BONNETERIE/COIFFANT AUTRE' 'CEINTURE'
+ 'CHAUSSURE' 'CUIR PAM' 'COLLANT' 'PARAPLUIE' 'DIVERS' 'GROSSES PIÈCES'
+ 'MANTEAU' 'MAROQUINERIE' 'PANTALON DAILY' 'PANTALON WORK' 'VESTES'
+ 'BIJOUX' 'BEAUTE' 'GÉNÉRIQUE' 'CAVA' 'SHORT' 'TEE-SHIRT' 'SWEAT' 'BODY'
+ 'GILET' 'TOP BRETELLE' 'MAILLOT DE BAIN' 'SERVICE' 'SAC' 'BUSTIER '
+ 'CHAUSSURES' 'TOTEBAG' 'BAG']
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'Etat' :
+- Valeurs uniques : [1 0]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'Code' :
+- Valeurs uniques : ['B' 'C' 'U' 'R' 'J' 'T' 'D' 'W' 'P' 'XK' 'XE' 'XH' 'XF' 'XG' 'XN' 'XP'
+ 'XA' 'XU' 'XC' 'L' 'XL' 'XD' 'XJ' 'K' 'H' 'XM' 'X10' '' 'GÉNÉRIQUE'
+ 'CAVA' 'S' 'G' 'SRV' 'SAC' 'BST' '111' 'XB']
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 3
+
+Analyse de la colonne 'SaisonObligatoire' :
+- Valeurs uniques : [0 1]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+Nombre de doublons détectés (hors 'IDArFamille') : 0
+Liste des familles avec des codes vides : ['BEAUTE', 'BUSTIER ', 'TOTEBAG']
+Lignes avec des codes vides après remplissage :
+    IDArFamille  Famille  Etat Code  SaisonObligatoire
+31           39   BEAUTE     0                       0
+46           55  TOTEBAG     1                       0
+Lignes avec des codes vides après remplissage ou modifiés en 'Non spécifié' :
+    IDArFamille  Famille  Etat Code  SaisonObligatoire
+31           39   BEAUTE     0  NAN                  0
+46           55  TOTEBAG     1  NAN                  0
+### Décisions de nettoyage pour la table : df_arfamille
+ - Suppression de la colonne : Type
+ - Suppression de la colonne : QtePPP
+ - Suppression de la colonne : IDChaineMontage
+ - Suppression de la colonne : CodeDouane
+ - Suppression de la colonne : SaisonObligatoire
+ - Remplissage des valeurs vides dans la colonne 'Code' avec le code correspondant à la famille ou 'Non spécifié'
+Colonnes restantes après nettoyage : ['IDArFamille', 'Famille', 'Etat', 'Code']
+Taille de la table après nettoyage : 48 lignes et 4 colonnes
+ EDA de la table: ar_sfamille
+
+➡ Dimensions: 157 lignes, 7 colonnes
+
+➡ Aperçu des premières lignes:
+    IDArSousFamille    SousFamille  Etat  IDArFamille     Code  \
+0                1        MANTEAU     1           33  MANTEAU   
+1                3              T     1            2        T   
+2                4  AUTRES BIJOUX     1           38            
+3                5        COLLIER     1           38            
+4                6       BRACELET     1           38            
+
+   IDChaineMontage  IDCategorieOFpardefaut  
+0                0                       0  
+1                0                       0  
+2                0                       0  
+3                0                       0  
+4                0                       0   
+
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 157 entries, 0 to 156
+Data columns (total 7 columns):
+ #   Column                  Non-Null Count  Dtype 
+---  ------                  --------------  ----- 
+ 0   IDArSousFamille         157 non-null    int64 
+ 1   SousFamille             157 non-null    object
+ 2   Etat                    157 non-null    int64 
+ 3   IDArFamille             157 non-null    int64 
+ 4   Code                    157 non-null    object
+ 5   IDChaineMontage         157 non-null    int64 
+ 6   IDCategorieOFpardefaut  157 non-null    int64 
+dtypes: int64(5), object(2)
+memory usage: 8.7+ KB
+➡ Types de données:
+ None 
+
+➡ Valeurs manquantes:
+ Series([], dtype: int64) 
+
+➡ Colonnes avec peu de valeurs uniques <=10:
+  - Etat: [1 0]
+  - IDChaineMontage: [0]
+  - IDCategorieOFpardefaut: [0]
+
+=== Colonnes numériques ===
+['IDArSousFamille', 'Etat', 'IDArFamille', 'IDChaineMontage', 'IDCategorieOFpardefaut']
+
+=== Colonnes catégorielles ===
+['SousFamille', 'Code']
+
+➡ Statistiques descriptives:
+        IDArSousFamille        Etat  IDArFamille  IDChaineMontage  \
+count       157.000000  157.000000   157.000000            157.0   
+mean        249.503185    0.955414    21.210191              0.0   
+std          73.630629    0.207053    16.408656              0.0   
+min           1.000000    0.000000     0.000000              0.0   
+25%         220.000000    1.000000     4.000000              0.0   
+50%         260.000000    1.000000    25.000000              0.0   
+75%         299.000000    1.000000    34.000000              0.0   
+max         339.000000    1.000000    56.000000              0.0   
+
+       IDCategorieOFpardefaut  
+count                   157.0  
+mean                      0.0  
+std                       0.0  
+min                       0.0  
+25%                       0.0  
+50%                       0.0  
+75%                       0.0  
+max                       0.0   
+
+
+Analyse de la colonne 'IDArSousFamille' :
+- Valeurs uniques : [  1   3   4   5   6   7   8   9  10 190 191 192 193 194 195 196 197 198
+ 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216
+ 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234
+ 235 236 237 238 239 240 241 242 243 244 245 246 247 249 250 251 252 253
+ 254 255 256 257 258 259 260 261 262 263 264 265 266 267 268 269 270 271
+ 272 273 274 275 276 277 278 279 280 281 282 283 284 285 286 287 288 289
+ 290 291 292 293 294 295 296 297 298 299 300 301 302 303 304 305 306 307
+ 309 310 311 312 313 314 315 316 317 318 319 320 321 322 323 324 325 326
+ 327 328 329 330 331 332 333 334 335 336 337 338 339]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'SousFamille' :
+- Valeurs uniques : ['MANTEAU' 'T' 'AUTRES BIJOUX' 'COLLIER' 'BRACELET' 'PARFUMS' 'GÉNÉRIQUE'
+ 'CAVA' 'BERMUDA/SHORT' 'CHEMISE ML' 'CHEMISE MC' 'TOP SM' 'TOP MC'
+ 'TOP ML' 'CHEMISE SM' 'DAILY COMBI' 'COMBI SHORT' 'GILET ML' 'GILET MC'
+ 'JUPE CET' 'JUPE DENIM' 'JUPE MAILLE' 'BLOUSON' 'TRENCH' 'BLOUSON DENIM'
+ 'BLOUSON CUIR' 'PANTALON WORK' 'DAILY IMPRIME' 'DAILY DENIM'
+ 'ROBE CET DOUBLEE' 'ROBE CET NON DOU' 'ROBE MAILLE' 'ROBE DENIM'
+ 'SWEAT SHIRT' 'TS MANCHE COURTE' 'TS SANS MANCHE' 'TS MANCHE LONGUE'
+ 'TS BRETELLES' 'PULL SM' 'PULL ML' 'PULL MC' 'VESTE TAILLEUR' 'BASKET'
+ 'BOTTE' 'BALLERINE' 'ESCARPIN' 'MOCASSIN' 'PARAPLUIE' 'ECHARPE' 'FOULARD'
+ 'BERET' 'CHAPEAU' 'BIJOUX NAF' 'BESACE' 'POCHETTE' 'CABAS'
+ 'PETITE MAROQUI' 'MAROQUINERIE' 'SAC BOURSE' 'CEINTURE'
+ 'COMBI PANTALON W' 'ROBE DE SOIRÉE C' 'PONCHO' 'PANTALON DAILY'
+ 'DOUDOUNE' 'KDO MAROQUINE' 'COLLANTS' 'GENERIQUE' 'SHORT DENIM'
+ 'DAILY CALEÇON' 'ROBE CET BUSTIER' 'SWEAT SHIRT MC' 'KDO ECHARPE'
+ 'KDO BIJOUX' 'TOP M3/4' 'CHEMISE M3/4' 'PARKA' 'COUPE-VENT'
+ 'PETITS ACCESSOIRES' 'JUPE CUIR' 'KDO DIVERS' 'GANT' 'BANDEAU' 'BONNET'
+ 'CASQUETTE' 'SAC BOWLING' 'SANDALE' 'TS MT' 'SHORT CUIR' 'ROBE CUIR'
+ 'HOMEWEAR' 'MAILLOT DE BAIN' 'PANIER' 'DAILY PANTALON 5' 'SHORT'
+ 'PANTALON' 'VESTE' '' 'Body' 'Gilet SM' 'Jean' 'Robe CET non doublee'
+ 'DEBARDEUR' 'GILET SM' 'CARACO' 'Body Jersey' 'Body CT' 'Daily 5P'
+ 'TS SM' 'CHOUCHOU' 'DAILY PANTALON ' 'PANTALON CUIRE' 'BUSTIER '
+ 'ROBE CET' 'DUO CHOUCHOU' 'ETOLE' 'SET ' 'chaussure' 'CHAUSSURE'
+ 'CHASSURE ' 'COMBI DENIM' 'CAPE' 'TOTEBAG' 'TROUSSE'
+ 'ACHAT DE MATIERES PREMIERES, FOURNITURES ET ACCESS' 'shoe']
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 1
+
+Analyse de la colonne 'Etat' :
+- Valeurs uniques : [1 0]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'IDArFamille' :
+- Valeurs uniques : [33  2 38 39 40 41  1  7  3  5 32 28 10 35  4  6 37 27 31 25 34 26 18 48
+  0 36  8 42 47 46 44 45 52 54 56 49]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'Code' :
+- Valeurs uniques : ['MANTEAU' 'T' '' 'GÉNÉRIQUE' 'CAVA' 'XD' 'bb' 'P' 'SH' 'G' 'TOP BRETEL'
+ 'BODY' 'MC' 'ML' 'SM' 'S' 'TO BRETELL' 'W' '221' 'DD' 'PC' 'BST' '55'
+ '56' '57' '58' '59' '111' '0012' 'L' 'XB' 'MP, FA' 'C']
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 121
+Lignes avec des codes vides après remplissage ou modifiés en 'Non spécifié' :
+     IDArSousFamille    SousFamille  Etat  IDArFamille Code
+2                  4  AUTRES BIJOUX     1           38  NAN
+3                  5        COLLIER     1           38  NAN
+4                  6       BRACELET     1           38  NAN
+5                  7        PARFUMS     1           39  NAN
+8                 10        PARFUMS     1           41  NAN
+..               ...            ...   ...          ...  ...
+140              323  DAILY IMPRIME     1           10  NAN
+142              325      CHAUSSURE     1            0  NAN
+147              330    COMBI DENIM     1            0  NAN
+148              331    COMBI DENIM     1            7  NAN
+149              332           CAPE     1           33  NAN
+
+[106 rows x 5 columns]
+Nombre de doublons détectés (hors 'IDArSousFamille') : 17
+### Décisions de nettoyage pour la table : df_arsfamille
+ - Suppression de la colonne : IDCategorieOFpardefaut
+ - Suppression de la colonne : IDChaineMontage
+ - Remplissage des valeurs vides dans la colonne 'Code' avec le code correspondant à la sous-famille ou 'Non spécifié'
+Colonnes restantes après nettoyage : ['IDArSousFamille', 'SousFamille', 'Etat', 'IDArFamille', 'Code']
+Taille de la table après nettoyage : 157 lignes et 5 colonnes
+ EDA de la table: codebarre
+
+➡ Dimensions: 186300 lignes, 12 colonnes
+
+➡ Aperçu des premières lignes:
+    IDCodeBarre     CodeBarre   Entite  IdEntite  IdTaille  IDAr_Couleur  Prix  \
+0          110  360684800000  Article         6         1           119   0.0   
+1          111  360684800001  Article         6         2           119   0.0   
+2          112  360684800002  Article         6         3           119   0.0   
+3          113  360684800003  Article         6         5           119   0.0   
+4          114  360684800004  Article         6         6           119   0.0   
+
+  Indice  NumInterne  IDSerieArticle  isSynchronized  isSynchronizedWeb  
+0                 10               0               1                  1  
+1                 11               0               1                  1  
+2                 12               0               1                  1  
+3                 13               0               1                  1  
+4                 14               0               1                  1   
+
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 186300 entries, 0 to 186299
+Data columns (total 12 columns):
+ #   Column             Non-Null Count   Dtype  
+---  ------             --------------   -----  
+ 0   IDCodeBarre        186300 non-null  int64  
+ 1   CodeBarre          186300 non-null  object 
+ 2   Entite             186300 non-null  object 
+ 3   IdEntite           186300 non-null  int64  
+ 4   IdTaille           186300 non-null  int64  
+ 5   IDAr_Couleur       186300 non-null  int64  
+ 6   Prix               186300 non-null  float64
+ 7   Indice             186300 non-null  object 
+ 8   NumInterne         186300 non-null  int64  
+ 9   IDSerieArticle     186300 non-null  int64  
+ 10  isSynchronized     186300 non-null  int64  
+ 11  isSynchronizedWeb  186300 non-null  int64  
+dtypes: float64(1), int64(8), object(3)
+memory usage: 17.1+ MB
+➡ Types de données:
+ None 
+
+➡ Valeurs manquantes:
+ Series([], dtype: int64) 
+
+➡ Colonnes avec peu de valeurs uniques <=10:
+  - Entite: ['Article']
+  - Indice: ['']
+  - isSynchronized: [1 0]
+  - isSynchronizedWeb: [1 0]
+
+=== Colonnes numériques ===
+['IDCodeBarre', 'IdEntite', 'IdTaille', 'IDAr_Couleur', 'Prix', 'NumInterne', 'IDSerieArticle', 'isSynchronized', 'isSynchronizedWeb']
+
+=== Colonnes catégorielles ===
+['CodeBarre', 'Entite', 'Indice']
+
+➡ Statistiques descriptives:
+          IDCodeBarre       IdEntite       IdTaille   IDAr_Couleur  \
+count  186300.000000  186300.000000  186300.000000  186300.000000   
+mean   149818.068234   11398.614257       8.703097     545.306114   
+std     55540.674147    7270.921859       5.207319     715.443206   
+min       110.000000       1.000000       0.000000       0.000000   
+25%    102096.750000    4856.000000       5.000000     127.000000   
+50%    148794.500000   10933.000000       8.000000     195.000000   
+75%    197511.250000   17632.000000      13.000000     593.000000   
+max    246491.000000   24268.000000      53.000000    3002.000000   
+
+                Prix    NumInterne  IDSerieArticle  isSynchronized  \
+count  186300.000000  1.863000e+05   186300.000000   186300.000000   
+mean       27.110958  1.430755e+11        0.008792        0.238685   
+std        35.280496  1.764504e+11        0.626238        0.426281   
+min         0.000000  0.000000e+00        0.000000        0.000000   
+25%         0.000000  0.000000e+00        0.000000        0.000000   
+50%        16.990000  0.000000e+00        0.000000        0.000000   
+75%        44.990000  3.606848e+11        0.000000        0.000000   
+max       911.000000  3.606849e+11       61.000000        1.000000   
+
+       isSynchronizedWeb  
+count      186300.000000  
+mean            0.002469  
+std             0.049629  
+min             0.000000  
+25%             0.000000  
+50%             0.000000  
+75%             0.000000  
+max             1.000000   
+
+
+Analyse de la colonne 'IDCodeBarre' :
+- Valeurs uniques : [   110    111    112 ... 246489 246490 246491]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'CodeBarre' :
+- Valeurs uniques : ['360684800000' '360684800001' '360684800002' ... '3606848781728'
+ '3606848781735' '3606848781742']
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'IdEntite' :
+- Valeurs uniques : [    6     7    15 ... 24266 24267 24268]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'IdTaille' :
+- Valeurs uniques : [ 1  2  3  5  6  7  8  9 11 12 13 14 15 16 17 10 23 22 21 20 19 18  0 35
+ 34 33 32 31 30 36 42 41 39 43 27 25 26 24 40 38 37 44 45 28 29 46 47 48
+ 49 50 51 52 53]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'IDAr_Couleur' :
+- Valeurs uniques : [ 119  156  122 ... 3000 3001 3002]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'Prix' :
+- Valeurs uniques : [0.0000e+00 2.9990e+01 2.1990e+01 1.4990e+01 1.5990e+01 1.9990e+01
+ 5.4990e+01 6.9990e+01 4.9990e+01 4.4990e+01 7.9990e+01 3.9990e+01
+ 7.4990e+01 5.9990e+01 4.7990e+01 8.9990e+01 6.4990e+01 5.5990e+01
+ 1.6999e+02 2.4990e+01 3.4990e+01 3.2990e+01 3.7990e+01 2.6990e+01
+ 3.5990e+01 2.7990e+01 8.5990e+01 1.7990e+01 2.2990e+01 2.5990e+01
+ 9.9900e+00 7.9900e+00 9.9990e+01 8.4990e+01 1.5999e+02 1.7999e+02
+ 2.4999e+02 2.9000e+01 9.5000e+01 5.9900e+00 8.9900e+00 1.6990e+01
+ 3.9900e+01 1.1990e+01 1.2990e+01 5.2990e+01 4.9900e+01 4.5000e+01
+ 5.7990e+01 1.2900e+01 1.4900e+01 1.4999e+02 1.8999e+02 7.9000e+00
+ 8.9000e+01 3.6990e+01 6.6990e+01 4.4000e+01 4.9000e+01 1.2999e+02
+ 6.5000e+01 5.9000e+01 8.5000e+01 1.0900e+02 9.9000e+01 6.9000e+01
+ 1.3999e+02 1.1999e+02 7.5000e+01 7.9000e+01 3.5000e+01 3.9000e+01
+ 1.8900e+02 5.5000e+01 6.9900e+00 1.7900e+01 1.4900e+02 1.1900e+02
+ 7.4000e+01 6.4000e+01 4.5990e+01 1.9999e+02 8.4000e+01 2.5000e+01
+ 1.3900e+02 1.2900e+02 1.5900e+02 1.7900e+02 3.0000e+01 2.0000e+01
+ 9.0000e+00 1.9000e+01 5.0000e+01 2.4900e+01 7.6990e+01 6.2990e+01
+ 9.4990e+01 7.5990e+01 4.6990e+01 4.2990e+01 1.0990e+01 2.3990e+01
+ 6.5990e+01 5.6990e+01 8.2990e+01 8.6990e+01 7.2990e+01 1.0000e+00
+ 3.5000e-01 2.5000e-01 2.0000e-01 9.9000e+00 1.9900e+01 5.9000e+00
+ 4.0000e+00 1.8990e+01 2.9900e+01 9.5990e+01 6.9000e+00 2.0000e+00
+ 3.1990e+01 1.5000e+01 2.7000e+01 1.0000e-02 7.5000e-01 5.0000e-01
+ 1.6900e+01 1.0000e-01 1.2000e+01 1.0999e+02 8.6000e+01 8.2000e+01
+ 2.1000e+01 1.9000e+02 9.1100e+02 2.8000e+02 1.4000e+02 3.5000e+02
+ 1.3000e+02 1.2000e+02 1.0000e+01 2.8900e+01 2.7900e+01 2.5900e+01
+ 2.3900e+01 2.1900e+01 2.0900e+01 1.0900e+01 3.9000e+00 2.9000e+00
+ 1.9000e+00 6.9900e+01 5.9900e+01 5.4900e+01 4.4900e+01 3.4900e+01
+ 2.6900e+01 2.2900e+01 1.8900e+01 1.5900e+01 1.3900e+01 1.1900e+01
+ 8.9000e+00 4.9000e+00]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'NumInterne' :
+- Valeurs uniques : [          10           11           12 ... 360684878172 360684878173
+ 360684878174]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'IDSerieArticle' :
+- Valeurs uniques : [ 0 19 20 21 22 24 25 26 28 29 30 31 32 34 35 36 37 38 39 40 41 42 43 44
+  1 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'isSynchronized' :
+- Valeurs uniques : [1 0]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'isSynchronizedWeb' :
+- Valeurs uniques : [1 0]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+Nombre de doublons détectés (hors 'IDCodeBarre') : 0
+### Décisions de nettoyage pour la table : df_codebarre
+ - Suppression de la colonne : Entite
+ - Suppression de la colonne : Indice
+Colonnes restantes après nettoyage : ['IDCodeBarre', 'CodeBarre', 'IdEntite', 'IdTaille', 'IDAr_Couleur', 'Prix', 'NumInterne', 'IDSerieArticle', 'isSynchronized', 'isSynchronizedWeb']
+Taille de la table après nettoyage : 186300 lignes et 10 colonnes
+ EDA de la table: saison
+
+➡ Dimensions: 32 lignes, 8 colonnes
+
+➡ Aperçu des premières lignes:
+    IDSaison                 Saison  Code  Etat Ordre  IDTypeSaison  \
+0         1    NAFNAF ETE 2024 - A  NE24     1     A             1   
+1         2              PERMANENT  PERM     1     D             0   
+2         3  NAFNAF HIVER 2023 - Y  NH23     1     Y             2   
+3         4  NAFNAF HIVER 2024 - B  NH24     1     B             2   
+4         5    NAFNAF ETE 2025 - C  NE25     1     C             1   
+
+    DateDebut     DateFin  
+0  2024-01-01  2024-06-29  
+1        None        None  
+2        None        None  
+3        None        None  
+4        None        None   
+
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 32 entries, 0 to 31
+Data columns (total 8 columns):
+ #   Column        Non-Null Count  Dtype 
+---  ------        --------------  ----- 
+ 0   IDSaison      32 non-null     int64 
+ 1   Saison        32 non-null     object
+ 2   Code          32 non-null     object
+ 3   Etat          32 non-null     int64 
+ 4   Ordre         32 non-null     object
+ 5   IDTypeSaison  32 non-null     int64 
+ 6   DateDebut     1 non-null      object
+ 7   DateFin       1 non-null      object
+dtypes: int64(3), object(5)
+memory usage: 2.1+ KB
+➡ Types de données:
+ None 
+
+➡ Valeurs manquantes:
+ DateDebut    31
+DateFin      31
+dtype: int64 
+
+➡ Colonnes avec peu de valeurs uniques <=10:
+  - Etat: [1 0]
+  - Ordre: ['A' 'D' 'Y' 'B' 'C' 'E' 'F' '0' 'X' 'Z']
+  - IDTypeSaison: [1 0 2]
+  - DateDebut: [datetime.date(2024, 1, 1) None]
+  - DateFin: [datetime.date(2024, 6, 29) None]
+
+=== Colonnes numériques ===
+['IDSaison', 'Etat', 'IDTypeSaison']
+
+=== Colonnes catégorielles ===
+['Saison', 'Code', 'Ordre', 'DateDebut', 'DateFin']
+
+➡ Statistiques descriptives:
+         IDSaison       Etat  IDTypeSaison
+count  32.000000  32.000000     32.000000
+mean   18.000000   0.343750      1.375000
+std    10.057897   0.482559      0.609071
+min     1.000000   0.000000      0.000000
+25%    10.250000   0.000000      1.000000
+50%    18.500000   0.000000      1.000000
+75%    26.250000   1.000000      2.000000
+max    34.000000   1.000000      2.000000 
+
+
+Analyse de la colonne 'IDSaison' :
+- Valeurs uniques : [ 1  2  3  4  5  6  7  8 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
+ 27 28 29 30 31 32 33 34]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'Saison' :
+- Valeurs uniques : ['NAFNAF ETE 2024 - A' 'PERMANENT' 'NAFNAF HIVER 2023 - Y'
+ 'NAFNAF HIVER 2024 - B' 'NAFNAF ETE 2025 - C' 'NAFNAF HIVER 2025 - D'
+ 'NAFNAF ETE 2026 - E' 'NAFNAF HIVER 2026 - F' 'NAFNAF ETE 2016'
+ 'NAFNAF HIVER 2016' 'NAFNAF ETE 2017' 'NAFNAF HIVER 2017'
+ 'NAFNAF HIVER 2021' 'NAFNAF ETE 2018' 'NAFNAF HIVER 2018'
+ 'NAFNAF ETE 2019' 'NAFNAF HIVER 2019' 'NAFNAF ETE 2020' 'NAFNAF ETE 2021'
+ 'NAFNAF HIVER 2020' 'CH10' 'NAFNAF ETE 2022' 'NAFNAF ETE 2012'
+ 'NAFNAF HIVER 2012' 'NAFNAF HIVER 2022' 'NAFNAF ETE 2023'
+ 'NAFNAF ETE 2013' 'NAFNAF HIVER 2013' 'NAFNAF ETE 2014'
+ 'NAFNAF HIVER 2014' 'NAFNAF ETE 2015' 'BASE BE']
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'Code' :
+- Valeurs uniques : ['NE24' 'PERM' 'NH23' 'NH24' 'NE25' 'NH25' 'NE26' 'NH26' 'NE16' 'NH16'
+ 'NE17' 'NH17' 'NH21' 'NE18' 'NH18' 'NE19' 'NH19' 'NE20' 'NE21' 'NH20'
+ 'CH10' 'NE22' 'NE12' 'NH12' 'NH22' 'NE23' 'NE13' 'NH13' 'NE14' 'NH14'
+ 'NE15' 'BASE']
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'Etat' :
+- Valeurs uniques : [1 0]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'Ordre' :
+- Valeurs uniques : ['A' 'D' 'Y' 'B' 'C' 'E' 'F' '0' 'X' 'Z']
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+
+Analyse de la colonne 'IDTypeSaison' :
+- Valeurs uniques : [1 0 2]
+- Nombre de valeurs manquantes (NaN) : 0
+- Nombre de chaînes vides : 0
+Nombre de doublons détectés (hors 'IDSaison') : 0
+### Décisions de nettoyage pour la table : df_saison
+ - Suppression de la colonne : DateDebut
+ - Suppression de la colonne : DateFin
+Colonnes restantes après nettoyage : ['IDSaison', 'Saison', 'Code', 'Etat', 'Ordre', 'IDTypeSaison']
+Taille de la table après nettoyage : 32 lignes et 6 colonnes
+
+
+
+      CodeBarre  IdEntite  Couleur  Famille SousFamille
+0  360684800000         6  IMPRIME  CHEMISE  CHEMISE ML
+1  360684800001         6  IMPRIME  CHEMISE  CHEMISE ML
+2  360684800002         6  IMPRIME  CHEMISE  CHEMISE ML
+3  360684800003         6  IMPRIME  CHEMISE  CHEMISE ML
+4  360684800004         6  IMPRIME  CHEMISE  CHEMISE ML
+
+   IDHistoVente CodeMag            Reception        Barcode  Quantite  Total  \
+0      10199160    AF01  2024-06-20 00:00:00  3606848260094         1  59.99   
+1      10199160    AF01  2024-06-20 00:00:00  3606848260094         1  59.99   
+2      10199160    AF01  2024-06-20 00:00:00  3606848260094         1  59.99   
+3      10199161    AF01  2024-06-20 00:00:00  3606848260254         1  59.99   
+4      10199161    AF01  2024-06-20 00:00:00  3606848260254         1  59.99   
+
+  Couleur Famille       SousFamille  
+0   ROUGE    ROBE  ROBE CET NON DOU  
+1   ROUGE    ROBE  ROBE CET NON DOU  
+2   ROUGE    ROBE  ROBE CET NON DOU  
+3    NOIR    ROBE  ROBE CET NON DOU  
+4    NOIR    ROBE  ROBE CET NON DOU  
+=== Colonnes avec valeurs manquantes ===
+             Nombre de valeurs manquantes  Pourcentage (%)
+SousFamille                         89464         1.911210
+Famille                             72791         1.555026
+Couleur                             67918         1.450925
+Famille
+BANDEAU                      100.000000
+TOP BRETELLE                 100.000000
+TOP                          100.000000
+TEE-SHIRT                    100.000000
+PANTALON DAILY                 2.868089
+PANTALON/PANT                  1.917627
+CHEMISE                        0.249436
+ROBE                           0.228690
+JUPE                           0.215381
+PULL                           0.168322
+SHORT                          0.000000
+SWEAT                          0.000000
+T-SHIRT                        0.000000
+PANTALON WORK                  0.000000
+VESTE                          0.000000
+MAROQUINERIE                   0.000000
+MANTEAU                        0.000000
+BAG                            0.000000
+GROSSES PIÈCES                 0.000000
+GILET                          0.000000
+DIVERS                         0.000000
+CUIR PAM                       0.000000
+COMBINAISON                    0.000000
+CHAUSSURES                     0.000000
+CHAUSSURE                      0.000000
+CEINTURE                       0.000000
+CAVA                           0.000000
+BONNETERIE/COIFFANT AUTRE      0.000000
+BOITE CADEAU                   0.000000
+BODY                           0.000000
+BIJOUX                         0.000000
+BERMUDA/SHORT                  0.000000
+BEAUTE                         0.000000
+VESTES                         0.000000
+Name: SousFamille, dtype: float64
+Lignes avec SousFamille ET Couleur manquantes : 67910
+Lignes avec Famille ET Couleur manquantes : 67910
+Lignes avec Famille, SousFamille et Couleur manquantes : 67910
+ Analyse des valeurs manquantes :
+ 67 910 lignes présentent simultanément des valeurs manquantes dans les colonnes clés : 'Famille', 'SousFamille' et 'Couleur'.
+ Ces lignes sont concentrées autour du magasin 'AF21C' (~58%) et d’un barcode générique très fréquent (~87%).
+ Ces enregistrements semblent correspondre à des lignes parasites ou inexploitables (ex. emballages, erreurs de caisse, produits non identifiés).
+
+ Barcodes dans les lignes avec Famille, SousFamille et Couleur manquantes :
+Barcode
+                 59535
+3606847854874      229
+3606847894870      197
+3606847953089      187
+3606847953096      179
+                 ...  
+360684837195         1
+000004888901         1
+2110011168083        1
+4002942583524        1
+778988364369         1
+Name: count, Length: 368, dtype: int64
+Lignes restantes après suppression des Barcode vides : 4621479
+ Barcodes dans les lignes avec Famille, SousFamille et Couleur manquantes :
+Barcode
+3606847854874    229
+3606847894870    197
+3606847953089    187
+3606847953096    179
+3606847953225    176
+                ... 
+360684837195       1
+000004888901       1
+2110011168083      1
+4002942583524      1
+778988364369       1
+Name: count, Length: 367, dtype: int64
+ Valeurs manquantes restantes :
+SousFamille    29929
+Famille        13256
+Couleur         8383
+dtype: int64
+
+Pourcentage de valeurs manquantes dans Famille par magasin :
+CodeMag
+EC40    8.849558
+EC13    6.062390
+A341    5.555556
+EC96    5.166052
+EC37    4.819749
+          ...   
+C068    0.000000
+EC17    0.000000
+AF84    0.000000
+AF48    0.000000
+EC16    0.000000
+Name: Famille, Length: 301, dtype: float64
+Lignes avec Famille manquante mais Couleur renseignée : 4881
+Lignes avec Couleur manquante mais Famille renseignée : 8
+Lignes avec SousFamille manquante mais Famille renseignée : 20276
+Valeurs manquantes après imputation :
+Famille        0
+SousFamille    0
+Couleur        0
+dtype: int64
+ **Data Cleaning - Analyse et traitement des valeurs manquantes**
+
+ Après suppression des lignes avec Barcode null ou vide :
+   - SousFamille : 29 929 valeurs manquantes restantes
+   - Famille     : 13 256 valeurs manquantes restantes
+   - Couleur     : 8 383 valeurs manquantes restantes
+
+ Analyse des valeurs manquantes par magasin et par colonne :
+   - Certains magasins comme EC40 (8.85%) présentent plus de valeurs manquantes en Famille.
+   - Il existe 4 881 lignes avec Famille manquante mais Couleur renseignée.
+   - SousFamille est la colonne la plus affectée (20 276 lignes manquantes même si Famille est connue).
+
+ Imputation réalisée :
+   - Imputation de SousFamille par la modalité la plus fréquente dans chaque Famille.
+   - Imputation de Famille par la modalité la plus fréquente dans chaque Couleur.
+   - Après imputation, il reste 8 383 valeurs manquantes en Couleur.
+
+ Prochaines étapes possibles :
+   - Imputer Couleur selon la Famille .
+ Cette démarche permet d’améliorer la qualité des données, essentielle pour la fiabilité des modèles de prévision et recommandation.
+ 
+===  Objectif de cette étape : Data Augmentation ===
+Nous avons enrichi notre base de données de ventes en ajoutant des informations contextuelles importantes pour améliorer les futures prévisions de vente.
+
+---  Étape 1 : Nettoyage des colonnes 'Pays' et 'Ville' ---
+Certaines lignes contenaient des chaînes vides dans les colonnes 'Pays' et 'Ville'.
+Nous avons corrigé ces valeurs manquantes en utilisant les colonnes 'IDPays' et 'IDVille' comme référence.
+
+---  Étape 2 : Ajout de la colonne 'Saison' à partir de la date 'Reception' ---
+Nous avons extrait la saison (Winter, Spring, Summer, Autumn) à partir du mois de la date de réception.
+Cette information permettra de capturer les effets saisonniers dans les comportements d'achat.
+
+---  Étape 3 : Ajout de la colonne 'Solde' selon le pays et la date ---
+Chaque pays a ses propres périodes de soldes.
+Nous avons ajouté une variable binaire 'Solde' = 1 si la vente a eu lieu pendant une période de soldes connue pour le pays, sinon 0.
+
+---  Étape 4 : Vérification des pays détectés ---
+Nombre de pays différents : 7
+Liste des pays détectés : BELGIQUE, ESPAGNE, FRANCE, ITALIE, Other, PORTUGAL, VIRTUEL
+
+---  Résultat final : ---
+La table contient désormais les colonnes enrichies suivantes : 'Saison', 'Solde', 'Pays', et 'Ville'.
+Ces informations seront essentielles pour entraîner des modèles de prévision plus pertinents.
+ Quantité totale AVANT regroupement : 5232589
+Nombre de lignes avant groupby : 7021808
+Nombre de lignes après groupby : 2181142
+  CodeMag  Reception  Total     Pays  Ville          Couleur  Famille  \
+0    A207 2024-06-20  18.99  ESPAGNE  CADIZ             NOIR  T-SHIRT   
+1    A207 2024-06-20  24.99  ESPAGNE  CADIZ             NUDE  CHEMISE   
+2    A207 2024-06-20  24.99  ESPAGNE  CADIZ            ROUGE  CHEMISE   
+3    A207 2024-06-20  31.99  ESPAGNE  CADIZ  IMPRIME LOUISON     JUPE   
+4    A207 2024-06-20  38.99  ESPAGNE  CADIZ             VERT    SHORT   
+
+      SousFamille  Saison  Solde  Quantite  
+0  TS SANS MANCHE  Summer      0         6  
+1      CHEMISE ML  Summer      0         1  
+2      CHEMISE MC  Summer      0         1  
+3        JUPE CET  Summer      0         1  
+4           SHORT  Summer      0         1  
+ Quantité totale APRÈS regroupement : 5232589
+ Aucune perte de quantité après regroupement.
+
+
+Dimensions du dataset : (2181142, 11)
+
+Colonnes et types :
+CodeMag         object
+Reception       object
+Total          float64
+Pays            object
+Ville           object
+Couleur         object
+Famille         object
+SousFamille     object
+Saison          object
+Solde            int64
+Quantite         int64
+dtype: object
+Valeurs manquantes par colonne :
+CodeMag        0
+Reception      0
+Total          0
+Pays           0
+Ville          0
+Couleur        0
+Famille        0
+SousFamille    0
+Saison         0
+Solde          0
+Quantite       0
+dtype: int64
+Quantité totale vendue par pays :
+Pays
+FRANCE      4905447
+VIRTUEL      226084
+BELGIQUE     112502
+ITALIE        44508
+PORTUGAL      -2492
+Other         -5482
+ESPAGNE      -47978
+Name: Quantite, dtype: int64
+
+Top villes pour le pays : ESPAGNE
+Ville
+SANTIAGO DE COMPOSTELA - A CORUNA    438
+BARCELONE                           -150
+MALAGA                              -483
+BILBAO                              -597
+MURCIA                              -765
+Name: Quantite, dtype: int64
+
+Top villes pour le pays : FRANCE
+Ville
+ND                          551566
+PARIS                       238273
+LYON                        132325
+PARIS 1ER ARRONDISSEMENT     86446
+PONT SAINTE MARIE            81059
+Name: Quantite, dtype: int64
+
+Top villes pour le pays : BELGIQUE
+Ville
+BRUXELLES     39063
+LIEGE         24875
+CHARLEROIS    14314
+MONS           9259
+WAVRE          7118
+Name: Quantite, dtype: int64
+
+Top villes pour le pays : PORTUGAL
+Ville
+POMBAL             5613
+FIGUEIRA DA FOZ    -823
+LISBOA             -953
+GUARDA            -1241
+ND                -1330
+Name: Quantite, dtype: int64
+
+Top villes pour le pays : ITALIE
+Ville
+ROMA           7139
+ND             6191
+VENEZIA        2189
+CASAMASSIMA    2122
+NAPOLI         2093
+Name: Quantite, dtype: int64
+
+Top villes pour le pays : Other
+Ville
+ND   -5482
+Name: Quantite, dtype: int64
+
+Top villes pour le pays : VIRTUEL
+Ville
+ND    226084
+Name: Quantite, dtype: int64
+
+Top 5 villes pour le pays : ESPAGNE
+Ville
+SANTIAGO DE COMPOSTELA - A CORUNA    438
+BARCELONE                           -150
+MALAGA                              -483
+BILBAO                              -597
+MURCIA                              -765
+Name: Quantite, dtype: int64
+
+Top 5 villes pour le pays : FRANCE
+Ville
+ND                          551566
+PARIS                       238273
+LYON                        132325
+PARIS 1ER ARRONDISSEMENT     86446
+PONT SAINTE MARIE            81059
+Name: Quantite, dtype: int64
+
+Top 5 villes pour le pays : BELGIQUE
+Ville
+BRUXELLES     39063
+LIEGE         24875
+CHARLEROIS    14314
+MONS           9259
+WAVRE          7118
+Name: Quantite, dtype: int64
+
+Top 5 villes pour le pays : PORTUGAL
+Ville
+POMBAL             5613
+FIGUEIRA DA FOZ    -823
+LISBOA             -953
+GUARDA            -1241
+ND                -1330
+Name: Quantite, dtype: int64
+
+Top 5 villes pour le pays : ITALIE
+Ville
+ROMA           7139
+ND             6191
+VENEZIA        2189
+CASAMASSIMA    2122
+NAPOLI         2093
+Name: Quantite, dtype: int64
+
+Top 5 villes pour le pays : Other
+Ville
+ND   -5482
+Name: Quantite, dtype: int64
+
+Top 5 villes pour le pays : VIRTUEL
+Ville
+ND    226084
+Name: Quantite, dtype: int64
+Nombre de lignes avec Quantite <= 0 : 154899
+    CodeMag            Reception  Total     Pays  Ville         Couleur  \
+8      A207  2024-06-21 00:00:00 -31.99  ESPAGNE  CADIZ            NOIR   
+80     A207  2024-06-28 00:00:00 -22.99  ESPAGNE  CADIZ            NOIR   
+81     A207  2024-06-28 00:00:00 -18.99  ESPAGNE  CADIZ       ROUGE FEU   
+82     A207  2024-06-28 00:00:00 -17.99  ESPAGNE  CADIZ           BLANC   
+134    A207  2024-07-02 00:00:00 -57.99  ESPAGNE  CADIZ            VERT   
+135    A207  2024-07-02 00:00:00 -17.99  ESPAGNE  CADIZ           BLANC   
+144    A207  2024-07-03 00:00:00   0.00  ESPAGNE  CADIZ     BLEU MARINE   
+145    A207  2024-07-03 00:00:00   0.00  ESPAGNE  CADIZ      ECRU/SABLE   
+146    A207  2024-07-03 00:00:00   0.00  ESPAGNE  CADIZ         IMPRIME   
+147    A207  2024-07-03 00:00:00   0.00  ESPAGNE  CADIZ    LOMADE SABLE   
+148    A207  2024-07-03 00:00:00   0.00  ESPAGNE  CADIZ            NOIR   
+149    A207  2024-07-03 00:00:00   0.00  ESPAGNE  CADIZ            NOIR   
+159    A207  2024-07-05 00:00:00 -49.99  ESPAGNE  CADIZ         IMPRIME   
+181    A207  2024-07-08 00:00:00 -40.99  ESPAGNE  CADIZ            NAVY   
+200    A207  2024-07-10 00:00:00 -31.99  ESPAGNE  CADIZ    AMORINO 2660   
+201    A207  2024-07-10 00:00:00   0.00  ESPAGNE  CADIZ            BLEU   
+202    A207  2024-07-10 00:00:00   0.00  ESPAGNE  CADIZ  BLEU MAJORELLE   
+203    A207  2024-07-10 00:00:00   0.00  ESPAGNE  CADIZ     BLEU MARINE   
+204    A207  2024-07-10 00:00:00   0.00  ESPAGNE  CADIZ     BLEU MARINE   
+205    A207  2024-07-10 00:00:00   0.00  ESPAGNE  CADIZ      BLEU/BLANC   
+
+           Famille       SousFamille  Saison  Solde  Quantite  
+8            SHORT             SHORT  Summer      0        -2  
+80    MAROQUINERIE      MAROQUINERIE  Summer      0        -1  
+81         T-SHIRT    TS SANS MANCHE  Summer      0        -6  
+82         T-SHIRT    TS SANS MANCHE  Summer      0        -1  
+134           ROBE  ROBE CET DOUBLEE  Summer      1        -1  
+135        T-SHIRT    TS SANS MANCHE  Summer      1        -1  
+144  PANTALON/PANT    PANTALON DAILY  Summer      1        -5  
+145           ROBE  ROBE CET NON DOU  Summer      1        -1  
+146        CHEMISE        CHEMISE ML  Summer      1        -1  
+147           ROBE  ROBE CET DOUBLEE  Summer      1        -2  
+148  PANTALON/PANT    PANTALON DAILY  Summer      1        -1  
+149           ROBE  ROBE CET DOUBLEE  Summer      1        -1  
+159           ROBE  ROBE CET DOUBLEE  Summer      1        -1  
+181  PANTALON/PANT    PANTALON DAILY  Summer      1        -1  
+200           PULL           PULL ML  Summer      1        -1  
+201           ROBE  ROBE CET NON DOU  Summer      1        -7  
+202           ROBE  ROBE CET DOUBLEE  Summer      1       -10  
+203        CHEMISE            TOP SM  Summer      1        -5  
+204           ROBE  ROBE CET NON DOU  Summer      1        -3  
+205        CHEMISE        CHEMISE MC  Summer      1        -5  
+Nouveau nombre de lignes après suppression : 2026243
+
+Top villes pour le pays : ESPAGNE
+Ville
+ND           83583
+MADRID       21636
+BILBAO       11972
+VALENCIA      9284
+BARCELONE     9091
+Name: Quantite, dtype: int64
+
+Top villes pour le pays : FRANCE
+Ville
+ND                          1046274
+PARIS                        248635
+LYON                         136464
+PARIS 1ER ARRONDISSEMENT      89607
+PONT SAINTE MARIE             81614
+Name: Quantite, dtype: int64
+
+Top villes pour le pays : BELGIQUE
+Ville
+BRUXELLES     39933
+LIEGE         25409
+CHARLEROIS    14571
+MONS           9445
+WAVRE          7255
+Name: Quantite, dtype: int64
+
+Top villes pour le pays : PORTUGAL
+Ville
+POMBAL             6650
+GUARDA             5184
+LEIRIA             4823
+FIGUEIRA DA FOZ    4134
+LISBOA             4052
+Name: Quantite, dtype: int64
+
+Top villes pour le pays : ITALIE
+Ville
+ROMA           7357
+ND             6210
+VENEZIA        2236
+CASAMASSIMA    2185
+NAPOLI         2130
+Name: Quantite, dtype: int64
+
+Top villes pour le pays : Other
+Ville
+ND    2411
+Name: Quantite, dtype: int64
+
+Top villes pour le pays : VIRTUEL
+Ville
+ND    734745
+Name: Quantite, dtype: int64
+
+Top 5 villes pour le pays : ESPAGNE
+Ville
+ND           83583
+MADRID       21636
+BILBAO       11972
+VALENCIA      9284
+BARCELONE     9091
+Name: Quantite, dtype: int64
+
+Top 5 villes pour le pays : FRANCE
+Ville
+ND                          1046274
+PARIS                        248635
+LYON                         136464
+PARIS 1ER ARRONDISSEMENT      89607
+PONT SAINTE MARIE             81614
+Name: Quantite, dtype: int64
+
+Top 5 villes pour le pays : BELGIQUE
+Ville
+BRUXELLES     39933
+LIEGE         25409
+CHARLEROIS    14571
+MONS           9445
+WAVRE          7255
+Name: Quantite, dtype: int64
+
+Top 5 villes pour le pays : PORTUGAL
+Ville
+POMBAL             6650
+GUARDA             5184
+LEIRIA             4823
+FIGUEIRA DA FOZ    4134
+LISBOA             4052
+Name: Quantite, dtype: int64
+
+Top 5 villes pour le pays : ITALIE
+Ville
+ROMA           7357
+ND             6210
+VENEZIA        2236
+CASAMASSIMA    2185
+NAPOLI         2130
+Name: Quantite, dtype: int64
+
+Top 5 villes pour le pays : Other
+Ville
+ND    2411
+Name: Quantite, dtype: int64
+
+Top 5 villes pour le pays : VIRTUEL
+Ville
+ND    734745
+Name: Quantite, dtype: int64
+         Pays       SousFamille  Quantite
+214    FRANCE           PULL ML    711882
+416   VIRTUEL        CHEMISE ML     80406
+93    ESPAGNE        CHEMISE ML     23751
+55   BELGIQUE           PULL ML     18324
+280    ITALIE  ROBE CET DOUBLEE      6149
+374  PORTUGAL  ROBE CET DOUBLEE      4754
+300     Other        CHEMISE ML       427
+     Solde SousFamille  Quantite
+70       0     PULL ML    596032
+170      1     PULL ML    219722
+Quantité vendue pendant les soldes par pays :
+Pays
+FRANCE      1430302
+ESPAGNE       35293
+BELGIQUE      33873
+PORTUGAL       4680
+ITALIE         3560
+Name: Quantite, dtype: int64
+Pourcentage de ventes soldées par pays :
+Pays
+FRANCE      30.364343
+BELGIQUE    27.585299
+ESPAGNE     22.075661
+PORTUGAL    18.526757
+ITALIE      10.240587
+Other        0.000000
+VIRTUEL      0.000000
+dtype: float64
+Quantité totale vendue par saison :
+Saison
+Winter    2513510
+Autumn    1606484
+Spring    1508384
+Summer    1022170
+Name: Quantite, dtype: int64
+
+Train size: (1677514, 11)
+Test size : (348729, 11)
+📖 Data Storytelling — Phase : Modélisation de la Prévision des Ventes (Random Forest)
+
+🎯 Objectif
+Prédire la quantité vendue d’un article à partir des variables suivantes :
+CodeMag, Total, Pays, Ville, Couleur, Famille, SousFamille, Saison, Solde.
+Le but est de mieux anticiper la demande pour optimiser les stocks et la politique tarifaire.
+
+⚙️ Méthode utilisée : Random Forest Regressor
+Un modèle Random Forest a été entraîné sur 95% des données et testé sur 5%.
+Les variables catégorielles ont été encodées, la cible est la Quantité vendue.
+
+📈 Résultats obtenus
+RMSE  : 15.86
+MAE   : 1.39
+➡️ Le modèle prédit en moyenne avec une erreur absolue de 1.39 articles.
+
+📊 Visualisation : Prédiction vs Réalité
+Sur un échantillon de 100 prédictions :
+- Le modèle suit bien la tendance réelle.
+- Quelques pics sont lissés, sans surapprentissage visible.
+- Le graphe montre une bonne cohérence entre réalité et prédiction.
+
+🔍 Étude de cas - Exemple de prédiction individuelle
+Données d’entrée :
+CodeMag = 'MAG01', Pays = 'Tunisie', Total = 120.0, Ville = 'Tunis'
+Couleur = 'Noir', Famille = 'Homme', SousFamille = 'T-Shirt', Saison = 'Été', Solde = 'Non'
+Résultat du modèle :
+Quantité réelle    : 2
+Quantité prédite   : 1.54
+Erreur absolue     : 0.46
+
+📌 Conclusion
+Le modèle Random Forest donne de très bons résultats sur ce jeu de données.
+Il capte bien les tendances, avec une erreur faible et stable.
+C’est un bon candidat pour la mise en production ou une intégration dans un tableau de bord.
+
+🚀 Prochaines étapes
+- Tester d'autres modèles : XGBoost, LSTM, Prophet
+- Comparer les performances
+- Déployer le meilleur modèle pour des recommandations de prix et de stock
+
+
+⚙️ Méthode utilisée : XGBoost Regressor
+Un modèle XGBoost a été entraîné sur 95% des données et testé sur 5%.
+Les variables catégorielles ont été encodées, la cible est la quantité vendue.
+
+📈 Résultats obtenus
+RMSE  : 16.36
+MAE   : 1.97
+➡️ Le modèle prédit en moyenne avec une erreur absolue de 1.97 articles.
+
+📊 Visualisation : Prédiction vs Réalité
+Sur un échantillon de 100 prédictions :
+- Le modèle suit bien la tendance réelle.
+- Quelques variations sont lissées, sans surapprentissage visible.
+- Le graphe montre une bonne cohérence entre réalité et prédiction.
+
+🔍 Étude de cas - Exemple de prédiction individuelle
+Données d’entrée :
+CodeMag = 0.0
+Pays = 2.0
+Total = 21.59
+Ville = 122.0
+Couleur = 1026.0
+Famille = 19.0
+SousFamille = 46.0
+Saison = 1.0
+Solde = 0.0
+
+Résultat du modèle :
+Quantité réelle    : 2
+Quantité prédite   : 2.23
+Quantité prédite (arrondie) : 2
+Erreur absolue     : 0.23
+
+📌 Conclusion
+Le modèle XGBoost donne des résultats solides sur ce jeu de données.
+Il capte bien les tendances, avec une erreur faible et stable.
+C’est un bon candidat pour la mise en production ou une intégration dans un tableau de bord.
+⚙️ Méthode utilisée : LSTM (Long Short-Term Memory)
+Le modèle LSTM est utilisé pour traiter les dépendances temporelles.
+Les données sont divisées en séquences, ce qui permet au modèle de capturer les patterns temporels.
+
+📈 Résultats obtenus
+RMSE  : 19.41
+MAE   : 2.38
+➡️ Le modèle prédit avec une erreur moyenne absolue de 2.38 articles, légèrement plus élevée que les modèles précédents.
+
+📊 Visualisation : Prédiction vs Réalité
+Le graphique ci-dessous montre la comparaison entre les valeurs réelles et les prédictions du modèle LSTM.
+On observe que le modèle suit les grandes tendances mais n'attrape pas aussi bien les pics de demande.
+Les prédictions sont plus lissées par rapport à la réalité.
+
+🔍 Étude de cas - Exemple hypothétique
+Données d’entrée :
+CodeMag = 'MAG01', Pays = 'Tunisie', Total = 120.0, Ville = 'Tunis'
+Couleur = 'Bleu', Famille = 'Femme', SousFamille = 'Robe', Saison = 'Hiver', Solde = 'Oui'
+Résultat du modèle :
+Quantité réelle    : 3
+Quantité prédite   : 4.50
+Erreur absolue     : 1.50
+
+📌 Conclusion
+Le modèle LSTM présente une **bonne capacité à capter les tendances temporelles**, mais il semble moins précis que Random Forest et XGBoost sur les pics de demande.
+Il est cependant utile pour des prévisions à long terme, lorsque les dépendances temporelles sont importantes.
+Cela dit, il nécessite une meilleure gestion des hyperparamètres et plus de données pour optimiser ses prédictions.
+Data Storytelling — Phase : Prédiction du Total avec Random Forest
+
+ Objectif
+L'objectif de ce modèle est de prédire le montant total de la vente ('Total') d'un article
+en fonction de plusieurs caractéristiques, telles que :
+'CodeMag', 'Pays', 'Ville', 'Couleur', 'Famille', 'SousFamille', 'Saison', 'Solde', 'Quantite'.
+
+ Méthode utilisée : Random Forest Regressor
+Nous avons utilisé un modèle Random Forest Regressor avec 100 arbres pour prédire le montant total des ventes.
+Les données ont été divisées en un ensemble d'entraînement (95%) et un ensemble de test (5%).
+
+ Résultats obtenus
+Le modèle a donné les résultats suivants :
+   ✅ RMSE : 44.00  (Root Mean Squared Error)
+   ✅ MAE  : 9.14   (Mean Absolute Error)
+Le **RMSE élevé** suggère qu'il y a des écarts importants dans les prédictions pour certaines valeurs.
+
+ Visualisation : Prédiction vs Réalité
+Le graphique ci-dessous montre les prédictions par rapport aux valeurs réelles du Total.
+On peut observer que les prédictions suivent globalement la tendance réelle, mais certains
+points présentent des écarts, particulièrement pour les valeurs élevées.
+
+ Étude de cas - Exemple de prédiction individuelle
+Données d’entrée :
+CodeMag = 'MAG01', Pays = 'Tunisie', Quantité = 25, Ville = 'Tunis', Couleur = 'Bleu',
+Famille = 'Femme', SousFamille = 'Robe', Saison = 'Hiver', Solde = 'Oui'
+Résultat du modèle :
+Quantité réelle    : 18.99
+Quantité prédite   : 17.49
+Erreur absolue     : 1.50
+
+ Conclusion
+Le modèle Random Forest a montré une capacité générale à prédire le Total de vente,
+avec des erreurs moyennes relativement faibles. Cependant, il existe des variations visibles,
+surtout pour les valeurs plus élevées, comme le montre le graphique.
+Les erreurs les plus importantes se produisent pour les valeurs élevées de Total, ce qui pourrait
+être amélioré en ajustant les hyperparamètres du modèle ou en traitant les outliers dans les données.
+Modèle Random Forest sauvegardé avec succès.
+
+
+⚙️ Méthode utilisée : XGBoost Regressor
+Nous avons utilisé un modèle XGBoost Regressor pour prédire le montant total des ventes.
+Les données ont été divisées en un ensemble d'entraînement (95%) et un ensemble de test (5%).
+
+ Résultats obtenus
+Le modèle a donné les résultats suivants :
+   ✅ RMSE : 79.49  (Root Mean Squared Error)
+   ✅ MAE  : 11.79  (Mean Absolute Error)
+Le **RMSE élevé** indique que l'écart moyen entre les prédictions et les valeurs réelles est assez important.
+Cependant, l'erreur moyenne absolue (**MAE**) est relativement modérée.
+
+ Visualisation : Prédiction vs Réalité
+Le graphique ci-dessous montre les prédictions par rapport aux valeurs réelles du Total.
+On peut observer que le modèle XGBoost suit la tendance générale, mais il y a quelques
+écarts importants, surtout pour les valeurs plus élevées du Total.
+
+ Étude de cas - Exemple de prédiction individuelle
+Données d’entrée :
+CodeMag = 'MAG01', Pays = 'Tunisie', Quantité = 25, Ville = 'Tunis', Couleur = 'Bleu',
+Famille = 'Femme', SousFamille = 'Robe', Saison = 'Hiver', Solde = 'Oui'
+Résultat du modèle :
+Quantité réelle    : 18.99
+Quantité prédite   : 10.88
+Erreur absolue     : 8.11
+
+📌 Conclusion
+Le modèle XGBoost a montré une capacité générale à prédire le Total de vente,
+mais avec un **écart significatif pour certaines valeurs**. Cela peut être dû à des outliers ou à des variables non prises en compte.
+Les erreurs les plus importantes se produisent pour les valeurs élevées de Total.
+Une meilleure gestion des données extrêmes ou l'ajout de nouvelles variables pourrait améliorer les prédictions.
+Modèle XGBoost sauvegardé avec succès.
+Régression Linéaire - RMSE: 86.19
+Régression Linéaire - MAE: 18.31
+Le Total prédit pour ce produit est : 26.210674130058006
+
+ Méthode utilisée : Régression Linéaire
+Nous avons utilisé un modèle de Régression Linéaire pour prédire le montant total des ventes.
+Les données ont été divisées en un ensemble d'entraînement (95%) et un ensemble de test (5%).
+
+ Résultats obtenus
+Le modèle a donné les résultats suivants :
+   ✅ RMSE : 86.19  (Root Mean Squared Error)
+   ✅ MAE  : 18.31  (Mean Absolute Error)
+Le **RMSE** est relativement élevé, ce qui suggère qu'il y a des erreurs importantes dans les prédictions.
+L'**MAE** de 18.31 indique qu'en moyenne, les prédictions sont éloignées de 18.31 du **Total réel**.
+
+ Visualisation : Prédiction vs Réalité
+Le graphique ci-dessous montre les prédictions par rapport aux valeurs réelles du Total.
+On peut observer que le modèle linéaire suit la tendance générale, mais les erreurs sont plus importantes pour
+les grandes valeurs du Total. Cela suggère que la Régression Linéaire pourrait ne pas capturer toute la complexité des données.
+
+ Étude de cas - Exemple de prédiction individuelle
+Données d’entrée :
+CodeMag = 'MAG01', Pays = 'Tunisie', Quantité = 25, Ville = 'Tunis', Couleur = 'Bleu',
+Famille = 'Femme', SousFamille = 'Robe', Saison = 'Hiver', Solde = 'Oui'
+Résultat du modèle :
+Quantité réelle    : 18.99
+Quantité prédite   : 26.21
+Erreur absolue     : 7.22
+
+ Conclusion
+Le modèle de Régression Linéaire a montré une capacité générale à prédire le Total de vente,
+mais avec une erreur relativement importante, surtout pour les valeurs élevées.
+Cela suggère qu'une **approche plus complexe** comme Random Forest ou XGBoost pourrait mieux gérer les variations.
+Les erreurs les plus importantes se produisent pour les valeurs élevées de Total.
+Modèle de Régression Linéaire sauvegardé avec succès.
